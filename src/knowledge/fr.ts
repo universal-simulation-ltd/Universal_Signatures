@@ -86,7 +86,7 @@ Comme la signature n’a besoin d’aucun serveur, vous pouvez signer un PDF ave
 
 ## Conseils
 
-- Signez d’un trait assuré. Vous pouvez toujours appuyer sur « Clear » et recommencer.
+- Signez d’un trait assuré. Vous pouvez toujours appuyer sur « Effacer » et recommencer.
 - Utilisez le curseur de taille plutôt que le zoom de la page, pour que la signature reste proportionnée au document.
 - Conservez l’original non signé si vous comptez ajouter un certificat de signature : c’est l’original que décrit l’empreinte du certificat.`,
   },
@@ -123,12 +123,12 @@ Traitez le QR code et le code PIN comme n’importe quel code temporaire : ne pa
     title: 'Certificats de signature et enregistrements vérifiables',
     summary: 'Ce qu’enregistrent la page de certificat et le QR code facultatifs, et ce qu’ils prouvent.',
     group: 'Comment ça marche',
-    body: `Lorsque vous êtes connecté avec un Universal ID, vous pouvez cocher **Add a signing certificate** (ajouter un certificat de signature) avant de signer. C’est facultatif et gratuit.
+    body: `Lorsque vous êtes connecté avec un Universal ID, vous pouvez cocher **Ajouter un certificat de signature** avant de signer. C’est facultatif et gratuit.
 
 ## Ce que vous obtenez
 
 - Une **page de certificat** ajoutée à la fin du PDF signé.
-- Un petit **QR code** à côté de votre signature, avec la mention « Scan to verify ».
+- Un petit **QR code** à côté de votre signature, avec la mention « Scannez pour vérifier ».
 - Un **enregistrement** sur nos serveurs, consultable par toute personne disposant du lien.
 
 ## Ce que contient l’enregistrement

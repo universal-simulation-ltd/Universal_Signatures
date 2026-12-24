@@ -86,7 +86,7 @@ Como assinar não precisa de nenhum servidor, pode assinar um PDF com a ligaçã
 
 ## Sugestões
 
-- Assine com um traço firme. Pode sempre tocar em "Clear" e tentar de novo.
+- Assine com um traço firme. Pode sempre tocar em "Limpar" e tentar de novo.
 - Use o controlo de tamanho em vez do zoom da página, para que a assinatura fique proporcional ao documento.
 - Guarde o original sem assinatura se tenciona adicionar um certificado de assinatura, porque é esse original que a impressão digital do certificado descreve.`,
   },
@@ -123,12 +123,12 @@ Trate o código QR e o PIN como qualquer código temporário: não partilhe foto
     title: 'Certificados de assinatura e registos verificáveis',
     summary: 'O que a página de certificado e o código QR opcionais registam, e o que provam.',
     group: 'Como funciona',
-    body: `Quando tem sessão iniciada com um Universal ID, pode assinalar **Add a signing certificate** (adicionar um certificado de assinatura) antes de assinar. É opcional e gratuito.
+    body: `Quando tem sessão iniciada com um Universal ID, pode assinalar **Adicionar um certificado de assinatura** antes de assinar. É opcional e gratuito.
 
 ## O que recebe
 
 - Uma **página de certificado** acrescentada ao fim do PDF assinado.
-- Um pequeno **código QR** ao lado da sua assinatura, com a legenda "Scan to verify".
+- Um pequeno **código QR** ao lado da sua assinatura, com a legenda "Leia para verificar".
 - Um **registo** nos nossos servidores que qualquer pessoa com a ligação pode consultar.
 
 ## O que o registo contém

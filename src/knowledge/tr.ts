@@ -86,7 +86,7 @@ Adınızı yazdığınızda uygulama onu seçtiğiniz el yazısı yazı tipiyle 
 
 ## İpuçları
 
-- Kararlı bir çizgiyle imzalayınız. İstediğiniz zaman "Clear" düğmesine basıp yeniden deneyebilirsiniz.
+- Kararlı bir çizgiyle imzalayınız. İstediğiniz zaman "Temizle" düğmesine basıp yeniden deneyebilirsiniz.
 - İmzanın belgeyle orantılı kalması için sayfayı yakınlaştırmak yerine boyut kaydırıcısını kullanınız.
 - İmzalama sertifikası eklemeyi düşünüyorsanız imzasız özgün dosyayı saklayınız; sertifikadaki parmak izi o özgün dosyayı tanımlar.`,
   },
@@ -123,12 +123,12 @@ QR kodunu ve PIN'i diğer kısa ömürlü kodlar gibi değerlendiriniz: bunlar g
     title: 'İmzalama sertifikaları ve doğrulanabilir kayıtlar',
     summary: 'İsteğe bağlı sertifika sayfası ve QR kodunun neyi kaydettiği ve neyi kanıtladığı.',
     group: 'Nasıl çalışır',
-    body: `Bir Universal ID ile oturum açtıysanız, imzalamadan önce **Add a signing certificate** (imzalama sertifikası ekle) kutusunu işaretleyebilirsiniz. Bu isteğe bağlı ve ücretsizdir.
+    body: `Bir Universal ID ile oturum açtıysanız, imzalamadan önce **İmzalama sertifikası ekle** kutusunu işaretleyebilirsiniz. Bu isteğe bağlı ve ücretsizdir.
 
 ## Neler alırsınız
 
 - İmzalı PDF'in sonuna eklenen bir **sertifika sayfası**.
-- İmzanızın yanında "Scan to verify" yazılı küçük bir **QR kodu**.
+- İmzanızın yanında "Kontrol etmek için okutun" yazılı küçük bir **QR kodu**.
 - Sunucularımızda, bağlantıya sahip herkesin görüntüleyebileceği bir **kayıt**.
 
 ## Kayıtta neler bulunur

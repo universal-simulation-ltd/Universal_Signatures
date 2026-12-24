@@ -86,7 +86,7 @@ Poiché la firma non ha bisogno di alcun server, puoi firmare un PDF con la conn
 
 ## Consigli
 
-- Firma con un tratto deciso. Puoi sempre premere «Clear» e riprovare.
+- Firma con un tratto deciso. Puoi sempre premere «Cancella» e riprovare.
 - Usa il cursore delle dimensioni invece dello zoom della pagina, così la firma resta proporzionata al documento.
 - Conserva l’originale non firmato se pensi di aggiungere un certificato di firma: l’impronta del certificato descrive proprio quell’originale.`,
   },
@@ -123,12 +123,12 @@ Tratta il codice QR e il PIN come qualsiasi codice temporaneo: non condividere f
     title: 'Certificati di firma e registrazioni verificabili',
     summary: 'Cosa registrano la pagina di certificato e il codice QR facoltativi, e cosa dimostrano.',
     group: 'Come funziona',
-    body: `Se hai effettuato l’accesso con un Universal ID, prima di firmare puoi spuntare **Add a signing certificate** (aggiungi un certificato di firma). È facoltativo e gratuito.
+    body: `Se hai effettuato l’accesso con un Universal ID, prima di firmare puoi spuntare **Aggiungi un certificato di firma**. È facoltativo e gratuito.
 
 ## Cosa ottieni
 
 - Una **pagina di certificato** aggiunta alla fine del PDF firmato.
-- Un piccolo **codice QR** accanto alla firma, con la scritta «Scan to verify».
+- Un piccolo **codice QR** accanto alla firma, con la scritta «Scansiona per verificare».
 - Una **registrazione** sui nostri server, consultabile da chiunque abbia il link.
 
 ## Cosa contiene la registrazione
