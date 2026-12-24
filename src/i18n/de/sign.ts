@@ -21,7 +21,7 @@ const sign: Messages['sign'] = {
   'drop_uploaded_on_send': 'erst beim Senden hochgeladen',
   'drop_browse': 'oder zum Durchsuchen klicken',
   'drop_browse_tap': 'oder zum Durchsuchen tippen',
-  'signature_first': 'Erstellen Sie zuerst Ihre Unterschrift, dann fügen Sie das PDF hinzu.',
+  'signature_first': 'Erstelle zuerst deine Unterschrift und füge dann das PDF hinzu.',
   'drop_anywhere_title': 'Irgendwo ablegen',
   'drop_anywhere_hint': 'Ein PDF – es wird in diesem Browser unterschrieben und nie hochgeladen',
 
@@ -40,10 +40,10 @@ const sign: Messages['sign'] = {
   'layout_initial_once': 'Alle Seiten mit Initialen, einmal unterschreiben',
   'layout_initial_every': 'Alle Seiten mit Initialen und Unterschrift',
   'viewer_page': 'Seite {n} von {total}',
-  'viewer_sig_label': 'Ihre Unterschrift: ziehen oder mit den Pfeiltasten verschieben; + und − ändern die Größe',
+  'viewer_sig_label': 'Deine Unterschrift: ziehen oder mit den Pfeiltasten verschieben; + und − ändern die Größe',
   'viewer_prev': 'Vorherige Seite',
   'viewer_next': 'Nächste Seite',
-  'viewer_hint': 'Blättern Sie durch die Seiten und tippen Sie dorthin, wo Ihre Unterschrift hingehört. Danach ziehen Sie sie zum Verschieben, oder tippen Sie sie an und ziehen Sie an ihrer Ecke, um die Größe zu ändern.',
+  'viewer_hint': 'Blättere durch die Seiten und tippe dorthin, wo deine Unterschrift hingehört. Danach ziehst du sie zum Verschieben, oder du tippst sie an und ziehst an ihrer Ecke, um die Größe zu ändern.',
   'size_label': 'Größe ({pct} %)',
   'position_needs_signature': 'Erstelle eine Unterschrift, um die Platzierung in der Vorschau zu sehen.',
 

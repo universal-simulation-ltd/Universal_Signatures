@@ -1,7 +1,7 @@
 import type { Messages } from '../en'
 
 const verify: Messages['verify'] = {
-  // The certificate page (opened from the QR on a signed PDF)
+  // The certificate page (opened from the QR on a signed PDF). Business contacts read it, so it is Sie.
   'title': 'Signaturzertifikat',
   'certificate_id': 'Zertifikat {id}',
   'verifying': 'Wird verifiziert…',
@@ -9,7 +9,7 @@ const verify: Messages['verify'] = {
   'verified_signature': 'Verifiziert – dies ist eine echte gespeicherte Unterschrift',
   'verified_request': 'Verifiziert – dieses Dokument wurde von allen unterschrieben, an die es gesendet wurde',
   'request_waiting': 'Gesendet, wartet noch auf die Unterschrift',
-  'lookup_failed': 'Der Verifizierungsdienst ist nicht erreichbar, daher wurde dieses Zertifikat noch nicht geprüft. Prüfe deine Verbindung und versuche es erneut.',
+  'lookup_failed': 'Der Verifizierungsdienst ist nicht erreichbar, daher wurde dieses Zertifikat noch nicht geprüft. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.',
   'try_again': 'Erneut versuchen',
   'not_found': '✗ Zu diesem Zertifikat wurde kein Eintrag gefunden. Der Link ist vielleicht falsch, oder der Eintrag wurde entfernt.',
   'back_home': '← Universal Signatures',
@@ -36,14 +36,14 @@ const verify: Messages['verify'] = {
   'hash_note_signed': 'unterschriebenen Kopie',
 
   // "Is this the document that was signed?" — checking a PDF against the record
-  'check_intro_both': 'Hast du die unterschriebene Kopie oder das Original? Prüfe es mit diesem Eintrag – der Fingerabdruck wird in deinem Browser berechnet, nichts wird hochgeladen.',
-  'check_intro_original': 'Hast du das Original-PDF? Prüfe es mit diesem Eintrag – der Fingerabdruck wird in deinem Browser berechnet, nichts wird hochgeladen.',
+  'check_intro_both': 'Haben Sie die unterschriebene Kopie oder das Original? Prüfen Sie es mit diesem Eintrag – der Fingerabdruck wird in Ihrem Browser berechnet, nichts wird hochgeladen.',
+  'check_intro_original': 'Haben Sie das Original-PDF? Prüfen Sie es mit diesem Eintrag – der Fingerabdruck wird in Ihrem Browser berechnet, nichts wird hochgeladen.',
   'check_busy': 'Wird geprüft…',
   'check_button': 'PDF prüfen',
   'check_match_signed': '✓ {name} ist die unterschriebene Kopie, Byte für Byte genau so, wie sie erstellt wurde. Seitdem wurde nichts daran verändert.',
   'check_match_original': '✓ {name} ist das Originaldokument, für das dieser Eintrag erstellt wurde, so wie es vor dem Unterschreiben war.',
   'check_no_match_both': '✗ {name} ist weder die unterschriebene Kopie noch das Original. Wenn es die unterschriebene Kopie sein soll, wurde sie seit dem Unterschreiben verändert – schon erneutes Speichern oder Drucken als PDF zählt dazu.',
-  'check_no_match_original': '✗ {name} passt nicht zu diesem Eintrag. Auch eine unterschriebene Kopie passt nicht – der Eintrag enthält den Fingerabdruck des Originals, bevor die Unterschrift hinzukam –, prüfe also das nicht unterschriebene Original.',
+  'check_no_match_original': '✗ {name} passt nicht zu diesem Eintrag. Auch eine unterschriebene Kopie passt nicht – der Eintrag enthält den Fingerabdruck des Originals, bevor die Unterschrift hinzukam –, prüfen Sie also das nicht unterschriebene Original.',
   'check_read_error': 'Diese Datei konnte nicht gelesen werden.',
 
   // A document sent to be signed: activity log and download
@@ -59,11 +59,11 @@ const verify: Messages['verify'] = {
   'download_busy': 'Wird abgerufen…',
   'download_button': 'Unterschriebene Kopie herunterladen',
   'download_deleted': 'Die gespeicherte Kopie wurde entfernt.',
-  'download_failed': 'Die unterschriebene Kopie konnte nicht abgerufen werden. Versuche es gleich noch einmal.',
+  'download_failed': 'Die unterschriebene Kopie konnte nicht abgerufen werden. Versuchen Sie es gleich noch einmal.',
 
   // "Show it on a website" — the embeddable badge
   'badge_summary': 'Auf einer Website zeigen',
-  'badge_summary_hint': 'Bette ein Abzeichen ein, das auf dieses Zertifikat verlinkt.',
+  'badge_summary_hint': 'Betten Sie ein Abzeichen ein, das auf dieses Zertifikat verlinkt.',
   'badge_format_aria': 'Format des Abzeichens',
   'badge_tab_live': 'Live-Abzeichen',
   'badge_tab_image': 'Bild + Link',
@@ -74,7 +74,7 @@ const verify: Messages['verify'] = {
   'badge_preview_aria': 'Vorschau',
   'badge_link_text': 'Diese Unterschrift verifizieren',
   'badge_image_alt': 'Unterschrieben mit Universal Signatures – zum Prüfen klicken',
-  'badge_paste_label': 'Füge dies in deine Seite ein',
+  'badge_paste_label': 'Fügen Sie dies in Ihre Seite ein',
   'badge_copy': 'Kopieren',
   'badge_copied': 'Kopiert ✓',
 }
