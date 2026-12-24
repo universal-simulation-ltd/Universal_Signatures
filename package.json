@@ -12,6 +12,7 @@
     "typecheck": "tsc -b --noEmit",
     "credits": "node ../scripts/gen-credits.mjs . --repo https://github.com/universal-simulation-ltd/Universal_Signatures",
     "test:modal": "node e2e/modal-and-input-zoom.e2e.mjs",
+    "test:phone-width": "node e2e/phone-width.e2e.mjs",
     "test:file": "node e2e/signature-file.e2e.mjs",
     "test:theme": "node scripts/theme.test.mjs",
     "test:attest": "node --experimental-strip-types --test scripts/phoneAttest.test.mjs",

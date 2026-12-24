@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useUniversal } from '@unisim/sdk'
+import { useScrollHint, useUniversal } from '@unisim/sdk'
 import { useSigStore } from '../../stores/sigStore'
 import type { StudioMode } from '../../lib/types'
 import type { StoredSignField } from '../../lib/pdf'
@@ -55,7 +55,8 @@ const MODES: { id: StudioMode; label: MessageKey }[] = [
 // bottom right of the last page.
 const DEFAULT_FIELD: StoredSignField = { page: -1, xPct: 0.75, yPct: 0.88, widthPct: 25 }
 
-function messageFor(code: string | undefined, fallback?: string): string {
+// The server's own words are English, so an unknown code gets the general message.
+function messageFor(code: string | undefined): string {
   const t = getT()
   switch (code) {
     case 'invalid_token': return t('send.req_invalid_token')
@@ -65,7 +66,7 @@ function messageFor(code: string | undefined, fallback?: string): string {
     case 'already_signed': return t('send.req_already_signed')
     case 'network': return t('send.req_network')
     case 'verification_expired': return t('send.req_verification_expired')
-    default: return fallback || t('send.req_generic')
+    default: return t('send.req_generic')
   }
 }
 
@@ -91,7 +92,7 @@ export default function SignRequestPage({ token }: { token: string }) {
     setPhase({ kind: 'starting' })
     beginSigning(supabase, token).then((b) => {
       if (cancelled) return
-      if (!b.ok) { setPhase({ kind: 'failed', message: messageFor(b.code, b.error), retry: b.code === 'network' }); return }
+      if (!b.ok) { setPhase({ kind: 'failed', message: messageFor(b.code), retry: b.code === 'network' }); return }
       if (b.alreadySigned || b.completed) { setPhase({ kind: 'done-before' }); return }
       if (b.requireVerification) { setPhase({ kind: 'verify', maskedEmail: b.maskedEmail ?? null }); return }
       setPhase({ kind: 'loading' })
@@ -112,7 +113,7 @@ export default function SignRequestPage({ token }: { token: string }) {
           setPhase({ kind: 'verify', maskedEmail: null })
           return
         }
-        setPhase({ kind: 'failed', message: messageFor(l.code, l.error), retry: l.code === 'network' })
+        setPhase({ kind: 'failed', message: messageFor(l.code), retry: l.code === 'network' })
         return
       }
       if (l.alreadySigned) { setPhase({ kind: 'done-before' }); return }
@@ -167,7 +168,7 @@ export default function SignRequestPage({ token }: { token: string }) {
             doc={doc}
             onSigned={async (bytes, pages) => {
               const r = await submitSigned(supabase, token, bytes, pages, session)
-              if (!r.ok) return messageFor(r.code, r.error)
+              if (!r.ok) return messageFor(r.code)
               setPhase({ kind: 'signed', certId: r.cert_id ?? doc.certId, completed: !!r.completed })
               // The signer keeps exactly what was sent back.
               download(bytes, doc.name.replace(/\.pdf$/i, '') + '-signed.pdf')
@@ -213,7 +214,7 @@ function VerifyGate({ token, maskedEmail, onVerified }: { token: string; maskedE
           ? t.plural('send.gate_err_too_soon', r.retryAfter ?? 60)
           : r.code === 'too_many_sends'
             ? t('send.gate_err_too_many_sends')
-            : r.error ?? t('send.gate_err_send'))
+            : t('send.gate_err_send'))
       return
     }
     setSentTo(r.maskedEmail ?? email.trim())
@@ -231,7 +232,7 @@ function VerifyGate({ token, maskedEmail, onVerified }: { token: string; maskedE
           ? t('send.gate_err_code_expired')
           : r.code === 'too_many_attempts'
             ? t('send.gate_err_too_many_attempts')
-            : r.error ?? t('send.gate_err_check'))
+            : t('send.gate_err_check'))
       return
     }
     onVerified(r.session)
@@ -294,6 +295,8 @@ function VerifyGate({ token, maskedEmail, onVerified }: { token: string; maskedE
 
 // ── Read and sign ───────────────────────────────────────────────────────────
 function SignDocument({ doc, onSigned }: { doc: Doc; onSigned: (bytes: Uint8Array, pages: number[]) => Promise<string | null> }) {
+  // The tab row scrolls when a language's words are wider than the phone.
+  const tabsHint = useScrollHint<HTMLDivElement>()
   const t = useT()
   const mode = useSigStore((s) => s.mode)
   const setMode = useSigStore((s) => s.setMode)
@@ -428,7 +431,7 @@ function SignDocument({ doc, onSigned }: { doc: Doc; onSigned: (bytes: Uint8Arra
       <div className="rounded-xl border border-line bg-surface p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-bold text-ink">{t('send.doc_your_signature')}</h2>
-          <div className="u-tabs inline-flex max-w-full">
+          <div ref={tabsHint.ref} style={tabsHint.style} className="u-tabs inline-flex max-w-full">
             {MODES.map((m) => (
               <button
                 key={m.id}

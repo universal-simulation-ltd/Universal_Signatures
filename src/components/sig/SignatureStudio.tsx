@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react'
-import { PrivacyNote, useDefaultView, type LocalizedSubject, type LocalizedText } from '@unisim/sdk'
+import { PrivacyNote, useDefaultView, useScrollHint, type LocalizedSubject, type LocalizedText } from '@unisim/sdk'
 import { useT, type MessageKey } from '../../i18n'
 import { en } from '../../i18n/en'
 import { STUDIO_MODES, useSigStore } from '../../stores/sigStore'
@@ -30,6 +30,8 @@ const ALIGN_LABELS: Record<LabelAlign, MessageKey> = {
 }
 
 export default function SignatureStudio() {
+  // The tab row scrolls when a language's words are wider than the phone.
+  const tabsHint = useScrollHint<HTMLDivElement>()
   const t = useT()
   const theme = useThemeStore((s) => s.effective)
   const storedMode = useSigStore((s) => s.mode)
@@ -111,7 +113,7 @@ export default function SignatureStudio() {
         {/* flex + gap, not space-y: space-y puts its margin on every child but the
             LAST, and the last is the SaveTabs wrapper, hidden while folded, so
             the folded card kept a 24px margin under it for nothing. */}
-        <div className="flex flex-col gap-6">
+        <div className="flex min-w-0 flex-col gap-6">
         <section className="rounded-xl border border-line bg-surface p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-bold text-ink">
@@ -132,7 +134,7 @@ export default function SignatureStudio() {
                 </button>
               ) : t('create.studio_title')}
             </h2>
-            <div className={`u-tabs max-w-full ${folded ? 'hidden' : 'inline-flex'}`}>
+            <div ref={tabsHint.ref} style={tabsHint.style} className={`u-tabs max-w-full ${folded ? 'hidden' : 'inline-flex'}`}>
               {modes.map((m) => {
                 const label = t(m.label)
                 // The suite's tray tabs (SDK 0.216, BRANDING.md → Tabs):
@@ -239,7 +241,7 @@ export default function SignatureStudio() {
         </div>
 
         {/* Right column: sign a PDF */}
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <ApplyToPdf />
 
           {/* Under the box in the right column — the suite's placement (James,

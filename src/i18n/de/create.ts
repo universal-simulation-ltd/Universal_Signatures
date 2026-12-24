@@ -96,7 +96,7 @@ const create: Messages['create'] = {
   'mobile_clear': 'Löschen',
   'mobile_pin': 'PIN',
   'mobile_sending': 'Wird gesendet…',
-  'mobile_send': 'Unterschrift an meinen Computer senden',
+  'mobile_send': 'An den Computer senden',
 
   // Initials ("initials on every page, signature on the last")
   'initials_title': 'Deine Initialen',

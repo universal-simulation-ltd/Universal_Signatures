@@ -1,6 +1,6 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { EMBEDDED, receivePdfs, sendSigned } from '../../lib/embed'
-import { DropAnywhere, DropRing, SignInDialog, useFileDrop, useUniversal, useUser, type SigningAuditFields } from '@unisim/sdk'
+import { DropAnywhere, DropRing, SignInDialog, useFileDrop, useScrollHint, useUniversal, useUser, type SigningAuditFields } from '@unisim/sdk'
 import { useSigStore } from '../../stores/sigStore'
 import type { PlacePoint } from '../../lib/pdf'
 import { sha256Bytes, trimToInk } from '../../lib/signature'
@@ -80,7 +80,15 @@ export default function ApplyToPdf() {
   // notes where the switch was on screen, and once the fold has laid out the
   // page is scrolled by the difference: the switch stays put, the send flow
   // arrives under it. (Side by side on a wide screen, the difference is 0.)
-  const switchRef = useRef<HTMLDivElement>(null)
+  const switchRef = useRef<HTMLDivElement | null>(null)
+  // The tab row scrolls when a language's words are wider than the phone.
+  const tabsHint = useScrollHint<HTMLDivElement>()
+  const hintRef = tabsHint.ref
+  // Kept stable: a new ref function on every render would set the hint's state each time.
+  const setSwitch = useCallback((el: HTMLDivElement | null) => {
+    switchRef.current = el
+    hintRef(el)
+  }, [hintRef])
   const switchTopRef = useRef<number | null>(null)
   function setMode(next: typeof mode) {
     if (next === mode) return
@@ -309,7 +317,7 @@ export default function ApplyToPdf() {
     <div className="rounded-xl border border-line bg-surface p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-sm font-bold text-ink">{t('sign.title')}</h2>
-        <div ref={switchRef} className="u-tabs inline-flex" role="group" aria-label={t('sign.mode_group_label')}>
+        <div ref={setSwitch} style={tabsHint.style} className="u-tabs inline-flex max-w-full" role="group" aria-label={t('sign.mode_group_label')}>
           {([['self', t('sign.mode_self')], ['send', t('sign.mode_send')]] as const).map(([id, label]) => (
             <button
               key={id}
