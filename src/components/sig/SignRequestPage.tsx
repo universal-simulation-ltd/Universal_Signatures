@@ -16,7 +16,7 @@ import SignaturePad from './SignaturePad'
 import TypeSignature from './TypeSignature'
 import PhoneSignPanel from './PhoneSignPanel'
 import { CONTAINER } from '../../lib/layout'
-import { getT, useT, type MessageKey } from '../../i18n'
+import { useT, type MessageKey } from '../../i18n'
 import { btnPrimary, btnSecondarySm, btnSoft, Key, PenIcon } from '../ui'
 
 const loadPdf = () => import('../../lib/pdf')
@@ -29,7 +29,7 @@ const UUID_RE = /^[0-9a-f-]{36}$/i
 
 type Phase =
   | { kind: 'starting' }
-  | { kind: 'failed'; message: string; retry?: boolean }
+  | { kind: 'failed'; message: MessageKey; retry?: boolean }
   | { kind: 'done-before' }
   | { kind: 'verify'; maskedEmail: string | null }
   | { kind: 'loading' }
@@ -55,18 +55,19 @@ const MODES: { id: StudioMode; label: MessageKey }[] = [
 // bottom right of the last page.
 const DEFAULT_FIELD: StoredSignField = { page: -1, xPct: 0.75, yPct: 0.88, widthPct: 25 }
 
+// A key, not text: a bad link fails on the very first render, before the
+// reader's language has loaded, so the words are looked up when shown.
 // The server's own words are English, so an unknown code gets the general message.
-function messageFor(code: string | undefined): string {
-  const t = getT()
+function messageFor(code: string | undefined): MessageKey {
   switch (code) {
-    case 'invalid_token': return t('send.req_invalid_token')
-    case 'expired': return t('send.req_expired')
-    case 'deleted': return t('send.req_deleted')
-    case 'completed': return t('send.req_completed')
-    case 'already_signed': return t('send.req_already_signed')
-    case 'network': return t('send.req_network')
-    case 'verification_expired': return t('send.req_verification_expired')
-    default: return t('send.req_generic')
+    case 'invalid_token': return 'send.req_invalid_token'
+    case 'expired': return 'send.req_expired'
+    case 'deleted': return 'send.req_deleted'
+    case 'completed': return 'send.req_completed'
+    case 'already_signed': return 'send.req_already_signed'
+    case 'network': return 'send.req_network'
+    case 'verification_expired': return 'send.req_verification_expired'
+    default: return 'send.req_generic'
   }
 }
 
@@ -128,7 +129,7 @@ export default function SignRequestPage({ token }: { token: string }) {
         setDoc({ name: l.docName ?? 'document.pdf', bytes, fields: fields.length ? fields : [DEFAULT_FIELD], pageCount, certId: l.certId ?? null, pages })
         setPhase({ kind: 'ready' })
       } catch {
-        if (!cancelled) setPhase({ kind: 'failed', message: getT()('send.req_open_failed'), retry: true })
+        if (!cancelled) setPhase({ kind: 'failed', message: 'send.req_open_failed', retry: true })
       }
     })()
     return () => { cancelled = true }
@@ -144,7 +145,7 @@ export default function SignRequestPage({ token }: { token: string }) {
           </div>
         ) : phase.kind === 'failed' ? (
           <div role="alert" className="rounded-xl border border-bad-line bg-bad-soft p-6 text-sm text-bad-strong">
-            {phase.message}
+            {t(phase.message)}
             {phase.retry && (
               <button type="button" onClick={() => setAttempt((n) => n + 1)} className={`${btnSecondarySm} mt-3`}>
                 {t('send.req_try_again')}
@@ -168,7 +169,7 @@ export default function SignRequestPage({ token }: { token: string }) {
             doc={doc}
             onSigned={async (bytes, pages) => {
               const r = await submitSigned(supabase, token, bytes, pages, session)
-              if (!r.ok) return messageFor(r.code)
+              if (!r.ok) return t(messageFor(r.code))
               setPhase({ kind: 'signed', certId: r.cert_id ?? doc.certId, completed: !!r.completed })
               // The signer keeps exactly what was sent back.
               download(bytes, doc.name.replace(/\.pdf$/i, '') + '-signed.pdf')

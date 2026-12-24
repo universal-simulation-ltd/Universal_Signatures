@@ -80,9 +80,25 @@ for (const locale of LANGUAGES) {
   }
 }
 
+// A bad signing link fails on the very first render, before the language has
+// loaded: the message used to be fixed in English there and then.
+const said = new Map()
+for (const locale of LANGUAGES) {
+  const context = await browser.newContext({ locale, viewport: { width: 360, height: 780 } })
+  const page = await context.newPage()
+  await page.goto(BASE + '?signdoc=not-a-link')
+  await page.locator('[role="alert"]').waitFor()
+  await page.waitForTimeout(500)
+  const text = (await page.locator('[role="alert"]').innerText()).trim()
+  if (said.has(text)) failures.push(`${locale} bad link: same words as ${said.get(text)}: ${text}`)
+  else console.log(`✓ ${locale} bad link: ${text}`)
+  said.set(text, locale)
+  await context.close()
+}
+
 await browser.close()
 if (failures.length) {
   console.error('\n' + failures.join('\n'))
   process.exit(1)
 }
-console.log('\nEvery page fits.')
+console.log('\nEvery page fits, and a bad link speaks the reader’s language.')
