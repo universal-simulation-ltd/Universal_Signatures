@@ -160,6 +160,18 @@ const send: Messages['send'] = {
   'remind_too_soon': 'Vous pourrez relancer à nouveau à partir du {time}',
   'remind_failed': 'Impossible d’envoyer la relance.',
   'remind_no_email': 'Aucune adresse e-mail à relancer — copiez plutôt le lien.',
+
+  // ── Several signers (2026-12) ──
+  'add_signer': '+ Ajouter un autre signataire',
+  'signer_n': 'Signataire {n}',
+  'signer_email_n': 'E-mail du signataire {n}',
+  'signer_remove_aria': 'Retirer le signataire {n}',
+  'who_label': 'Qui signe ici',
+  'signers_any_order': 'Chacun reçoit son propre lien et peut signer dans n’importe quel ordre.',
+  'err_same_email': 'Chaque signataire doit avoir une adresse différente.',
+  'btn_every_place': 'Donnez à chaque signataire un endroit où signer',
+  'signed_count': '{done} sur {total} ont signé',
+  'req_moved_on': 'Quelqu’un d’autre a signé pendant que ce document était ouvert. Voici la dernière version : ajoutez à nouveau votre signature.',
 }
 
 export default send

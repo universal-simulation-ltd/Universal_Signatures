@@ -3,7 +3,7 @@ import { useScrollHint, useUniversal } from '@unisim/sdk'
 import { useSigStore } from '../../stores/sigStore'
 import type { StudioMode } from '../../lib/types'
 import type { StoredSignField } from '../../lib/pdf'
-import { trimToInk } from '../../lib/signature'
+import { sha256Bytes, trimToInk } from '../../lib/signature'
 import {
   beginSigning,
   certificateLink,
@@ -40,6 +40,10 @@ interface Doc {
   name: string
   bytes: ArrayBuffer
   fields: StoredSignField[]
+  /** Places other signers have still to sign. */
+  others: StoredSignField[]
+  /** The fingerprint of the copy opened. */
+  sha256: string
   pageCount: number
   certId: string | null
   pages: { src: string; width: number; height: number }[]
@@ -85,6 +89,8 @@ export default function SignRequestPage({ token }: { token: string }) {
   const [session, setSession] = useState<string | undefined>(undefined)
   const [doc, setDoc] = useState<Doc | null>(null)
   const [attempt, setAttempt] = useState(0)
+  // Another signer's copy landed while this one was open: say so on the reload.
+  const [movedOn, setMovedOn] = useState(false)
 
   // 1) What sort of link is this? (Inert on the server.)
   useEffect(() => {
@@ -122,11 +128,13 @@ export default function SignRequestPage({ token }: { token: string }) {
         const res = await fetch(l.signedUrl)
         if (!res.ok) throw new Error(String(res.status))
         const bytes = await res.arrayBuffer()
-        const [{ readSignFields }, { renderPages }] = await Promise.all([loadPdf(), loadPdfjs()])
+        const sha256 = await sha256Bytes(bytes.slice(0))
+        const [{ readSignFields, splitSignFields }, { renderPages }] = await Promise.all([loadPdf(), loadPdfjs()])
         const { fields, pages: pageCount } = await readSignFields(bytes)
+        const { mine, others } = await splitSignFields(fields, token)
         const { pages } = await renderPages(bytes, 760, PAGE_LIMIT)
         if (cancelled) return
-        setDoc({ name: l.docName ?? 'document.pdf', bytes, fields: fields.length ? fields : [DEFAULT_FIELD], pageCount, certId: l.certId ?? null, pages })
+        setDoc({ name: l.docName ?? 'document.pdf', bytes, fields: mine.length ? mine : [DEFAULT_FIELD], others, sha256, pageCount, certId: l.certId ?? null, pages })
         setPhase({ kind: 'ready' })
       } catch {
         if (!cancelled) setPhase({ kind: 'failed', message: 'send.req_open_failed', retry: true })
@@ -165,17 +173,27 @@ export default function SignRequestPage({ token }: { token: string }) {
         ) : phase.kind === 'signed' ? (
           <Signed phase={phase} />
         ) : doc ? (
+          <>
+          {movedOn && <p role="status" className="mb-4 rounded-xl border border-warn-line bg-warn-soft p-4 text-sm text-warn-strong">{t('send.req_moved_on')}</p>}
           <SignDocument
+            key={doc.sha256}
             doc={doc}
             onSigned={async (bytes, pages) => {
-              const r = await submitSigned(supabase, token, bytes, pages, session)
+              const r = await submitSigned(supabase, token, bytes, pages, session, doc.sha256)
+              if (!r.ok && r.code === 'stale_version') {
+                setMovedOn(true)
+                setPhase({ kind: 'loading' })
+                return null
+              }
               if (!r.ok) return t(messageFor(r.code))
+              setMovedOn(false)
               setPhase({ kind: 'signed', certId: r.cert_id ?? doc.certId, completed: !!r.completed })
               // The signer keeps exactly what was sent back.
               download(bytes, doc.name.replace(/\.pdf$/i, '') + '-signed.pdf')
               return null
             }}
           />
+          </>
         ) : null}
       </div>
     </div>
@@ -343,6 +361,7 @@ function SignDocument({ doc, onSigned }: { doc: Doc; onSigned: (bytes: Uint8Arra
         widthPct: spots[0].widthPct,
         placements: spots.map((sp) => ({ pageIndex: sp.pageIndex, pos: { xPct: sp.xPct, yPct: sp.yPct }, widthPct: sp.widthPct })),
         qrPng,
+        keepFields: doc.others,
       })
       const problem = await onSigned(bytes, spots.map((sp) => sp.pageIndex))
       if (problem) setError(problem)

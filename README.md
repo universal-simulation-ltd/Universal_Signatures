@@ -19,7 +19,7 @@ Live at **`opensource.unisim.co.uk/signatures`**.
 - **Signing certificate** *(optional, free with a Universal ID)* — a QR and a
   certificate page on the PDF, and a public record holding fingerprints of the
   original and of the signed copy, so anyone can check a copy byte for byte.
-- **Send to be signed** — ask someone else to sign a PDF. They sign in their
+- **Send to be signed** — ask someone else, or up to five people, to sign a PDF. They sign in their
   browser with no account (optionally after confirming their email address with
   a code); you both get the certificate. This is the one flow that uploads a PDF
   — see [PRIVACY.md](PRIVACY.md).

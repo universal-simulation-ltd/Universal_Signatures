@@ -160,6 +160,18 @@ const send: Messages['send'] = {
   'remind_too_soon': 'Potrai inviare un altro sollecito dal {time}',
   'remind_failed': 'Impossibile inviare il sollecito.',
   'remind_no_email': 'Nessun indirizzo email da sollecitare: copia il link.',
+
+  // ── Several signers (2026-12) ──
+  'add_signer': '+ Aggiungi un altro firmatario',
+  'signer_n': 'Firmatario {n}',
+  'signer_email_n': 'Email del firmatario {n}',
+  'signer_remove_aria': 'Rimuovi il firmatario {n}',
+  'who_label': 'Chi firma qui',
+  'signers_any_order': 'Ognuno riceve il proprio link e può firmare in qualsiasi ordine.',
+  'err_same_email': 'Ogni firmatario deve avere un indirizzo diverso.',
+  'btn_every_place': 'Dai a ogni firmatario un punto in cui firmare',
+  'signed_count': '{done} di {total} hanno firmato',
+  'req_moved_on': 'Qualcun altro ha firmato mentre questo documento era aperto. Questa è la copia più recente: aggiungi di nuovo la tua firma.',
 }
 
 export default send

@@ -159,5 +159,17 @@ const send: Messages['send'] = {
   'remind_too_soon': 'Você pode enviar outro lembrete a partir de {time}',
   'remind_failed': 'Não foi possível enviar o lembrete.',
   'remind_no_email': 'Não há e-mail para lembrar — copie o link.',
+
+  // ── Several signers (2026-12) ──
+  'add_signer': '+ Adicionar outro signatário',
+  'signer_n': 'Signatário {n}',
+  'signer_email_n': 'E-mail do signatário {n}',
+  'signer_remove_aria': 'Remover o signatário {n}',
+  'who_label': 'Quem assina aqui',
+  'signers_any_order': 'Cada um recebe seu próprio link e pode assinar em qualquer ordem.',
+  'err_same_email': 'Cada signatário precisa de um endereço diferente.',
+  'btn_every_place': 'Dê a cada signatário um lugar para assinar',
+  'signed_count': '{done} de {total} assinaram',
+  'req_moved_on': 'Outra pessoa assinou enquanto este documento estava aberto. Esta é a cópia mais recente: adicione sua assinatura novamente.',
 }
 export default send

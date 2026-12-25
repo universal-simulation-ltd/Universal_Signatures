@@ -162,6 +162,18 @@ const send: Messages['send'] = {
   'remind_too_soon': 'Eine weitere Erinnerung ist ab {time} möglich',
   'remind_failed': 'Die Erinnerung konnte nicht gesendet werden.',
   'remind_no_email': 'Keine E-Mail-Adresse zum Erinnern – kopiere stattdessen den Link.',
+
+  // ── Several signers (2026-12) ──
+  'add_signer': '+ Weitere Person hinzufügen',
+  'signer_n': 'Person {n}',
+  'signer_email_n': 'E-Mail von Person {n}',
+  'signer_remove_aria': 'Person {n} entfernen',
+  'who_label': 'Wer unterschreibt hier',
+  'signers_any_order': 'Alle bekommen ihren eigenen Link und können in beliebiger Reihenfolge unterschreiben.',
+  'err_same_email': 'Jede Person braucht eine andere E-Mail-Adresse.',
+  'btn_every_place': 'Gib allen eine Stelle zum Unterschreiben',
+  'signed_count': '{done} von {total} unterschrieben',
+  'req_moved_on': 'Jemand anderes hat unterschrieben, während dieses Dokument geöffnet war. Dies ist die neueste Fassung: Bitte fügen Sie Ihre Unterschrift erneut ein.',
 }
 
 export default send

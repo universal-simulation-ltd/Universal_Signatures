@@ -123,6 +123,9 @@ export async function createSignatureRequest(
     senderEmail: string
     recipientEmail: string
     protect: boolean
+    /** Several signers: each with the link token chosen for them up front, so
+     *  their places can be marked in the PDF before it is stored. */
+    signers?: { email: string; token: string }[]
   },
 ): Promise<CreateResult> {
   const path = 'orgId' in input.owner
@@ -166,12 +169,15 @@ export async function createSignatureRequest(
   const requestId = (req as { id: string }).id
   const certId = (req as { cert_id: string }).cert_id
 
-  const { data: party, error: partyErr } = await supabase
+  const rows = input.signers
+    ? input.signers.map((s) => ({ request_id: requestId, org_id: orgId, role: 'recipient', email: s.email, party_token: s.token }))
+    : [{ request_id: requestId, org_id: orgId, role: 'recipient', email: input.recipientEmail }]
+  const { data: parties, error: partyErr } = await supabase
     .from('pdf_sign_parties')
-    .insert({ request_id: requestId, org_id: orgId, role: 'recipient', email: input.recipientEmail })
+    .insert(rows)
     .select('party_token')
-    .single()
-  if (partyErr || !party) {
+  const first = (parties as { party_token: string }[] | null)?.[0]
+  if (partyErr || !first) {
     await abandon(supabase, requestId, consumed.upload_id, path)
     return { ok: false, error: partyErr?.message ?? 'create_failed' }
   }
@@ -190,7 +196,7 @@ export async function createSignatureRequest(
     }
   }
 
-  return { ok: true, requestId, certId, token: (party as { party_token: string }).party_token }
+  return { ok: true, requestId, certId, token: input.signers?.[0].token ?? first.party_token }
 }
 
 async function abandon(supabase: Supabase, requestId: string | null, uploadId: string, path: string) {
@@ -241,15 +247,24 @@ export function remindSigner(supabase: Supabase, requestId: string): Promise<Rem
   return invoke<RemindResult>(supabase, 'send-sign-request', { action: 'remind', app: 'signatures', requestId })
 }
 
-/** The recipient's link for a request already sent (to copy it again). */
-export async function recipientToken(supabase: Supabase, requestId: string): Promise<string | null> {
-  const { data } = await supabase
+export interface SentParty {
+  request_id: string
+  party_token: string
+  email: string | null
+  status: 'pending' | 'signed'
+}
+
+/** The signers of requests already sent: who has signed, and each one's link.
+ *  Null when the read failed. */
+export async function sentParties(supabase: Supabase, requestIds: string[]): Promise<SentParty[] | null> {
+  if (requestIds.length === 0) return []
+  const { data, error } = await supabase
     .from('pdf_sign_parties')
-    .select('party_token')
-    .eq('request_id', requestId)
+    .select('request_id, party_token, email, status')
+    .in('request_id', requestIds)
     .eq('role', 'recipient')
-    .maybeSingle()
-  return (data as { party_token?: string } | null)?.party_token ?? null
+    .order('email')
+  return error ? null : ((data ?? []) as SentParty[])
 }
 
 /** Revoke: end every link, then tidy away the stored copies (best effort —
@@ -352,6 +367,9 @@ export async function submitSigned(
   bytes: Uint8Array,
   pages: number[],
   session?: string,
+  /** SHA-256 of the copy that was opened: the server refuses ('stale_version')
+   *  if another signature has landed on the document since. */
+  baseSha256?: string,
 ): Promise<SubmitResult> {
   return invoke<SubmitResult>(supabase, 'pdf-sign-request', {
     action: 'submit',
@@ -359,6 +377,7 @@ export async function submitSigned(
     token,
     session,
     geo: await geoToken(),
+    baseSha256,
     pdfBase64: base64FromBytes(bytes),
     // What was added, for the provenance log's label (the hash chain records
     // the change regardless): one signature per marked place.

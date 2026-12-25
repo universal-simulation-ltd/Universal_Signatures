@@ -1,6 +1,6 @@
 import { PDFDocument, PDFHexString, PDFName, PDFString, StandardFonts, rgb, type PDFDict, type PDFFont } from 'pdf-lib'
 import { appendSigningAuditPage, type SigningAuditFields } from '@unisim/sdk'
-import { dataUrlToBytes } from './signature'
+import { dataUrlToBytes, sha256Hex } from './signature'
 import { ALL_PAGES, INITIAL_ALL_PAGES, INITIAL_PAGES } from './types'
 import { getT } from '../i18n'
 import { en } from '../i18n/en'
@@ -53,6 +53,8 @@ export interface PlaceOpts {
   // pageIndex / pos / widthPct for the signature itself; the QR goes beside
   // the last one. Not combined with INITIAL_PAGES.
   placements?: { pageIndex: number; pos: PlacePoint; widthPct: number }[]
+  // Places other signers have still to sign, to leave marked in the output.
+  keepFields?: StoredSignField[]
   // Scan to sign (platform 0306): the signature came from the UNI·SIM Hub app
   // and its attestation checked out (lib/phoneAttest.ts). Printed on the
   // certificate page — so only together with `audit` — with a QR to the hub's
@@ -106,15 +108,37 @@ export interface StoredSignField {
   xPct: number
   yPct: number
   widthPct: number
+  /** Whose place it is, when a request has several signers: partyKey() of
+   *  that signer's link token. Absent on a one-signer request. */
+  who?: string
+}
+
+/** A signer's mark on their places. A hash, so one signer reading the PDF
+ *  learns nothing about another's link. */
+export async function partyKey(token: string): Promise<string> {
+  return (await sha256Hex(token.toLowerCase())).slice(0, 16)
+}
+
+/** The places this link's signer signs, and the ones still waiting for others. */
+export async function splitSignFields(fields: StoredSignField[], token: string): Promise<{ mine: StoredSignField[]; others: StoredSignField[] }> {
+  const key = await partyKey(token)
+  return {
+    mine: fields.filter((f) => !f.who || f.who === key),
+    others: fields.filter((f) => f.who && f.who !== key),
+  }
 }
 
 export async function withSignFields(pdfBytes: ArrayBuffer, fields: StoredSignField[]): Promise<Uint8Array> {
   if (fields.length === 0) throw new Error('no sign field')
   const doc = await load(pdfBytes)
+  writeSignFields(doc, fields)
+  return doc.save()
+}
+
+function writeSignFields(doc: PDFDocument, fields: StoredSignField[]) {
   const info = infoDict(doc)
   info.set(PDFName.of(SIGN_FIELD_KEY), PDFString.of(JSON.stringify(fields[0])))
   info.set(PDFName.of(SIGN_FIELDS_KEY), PDFString.of(JSON.stringify(fields.slice(0, MAX_SIGN_FIELDS))))
-  return doc.save()
 }
 
 function asField(f: unknown): StoredSignField | null {
@@ -122,7 +146,10 @@ function asField(f: unknown): StoredSignField | null {
   const v = f as Partial<StoredSignField>
   const num = (x: unknown, lo: number, hi: number) => typeof x === 'number' && Number.isFinite(x) && x >= lo && x <= hi
   return Number.isInteger(v.page) && num(v.page, -1, 10_000) && num(v.xPct, 0, 1) && num(v.yPct, 0, 1) && num(v.widthPct, 5, 60)
-    ? { page: v.page!, xPct: v.xPct!, yPct: v.yPct!, widthPct: v.widthPct! }
+    ? {
+        page: v.page!, xPct: v.xPct!, yPct: v.yPct!, widthPct: v.widthPct!,
+        ...(typeof v.who === 'string' && /^[0-9a-f]{16}$/.test(v.who) ? { who: v.who } : {}),
+      }
     : null
 }
 
@@ -154,6 +181,8 @@ export async function signPdf(pdfBytes: ArrayBuffer, sigPng: string, opts: Place
   // A Send-to-be-signed copy's field marker has done its job once signed.
   infoDict(doc).delete(PDFName.of(SIGN_FIELD_KEY))
   infoDict(doc).delete(PDFName.of(SIGN_FIELDS_KEY))
+  // Unless others still have to sign this copy: their places stay marked.
+  if (opts.keepFields?.length) writeSignFields(doc, opts.keepFields)
   const pages = doc.getPages()
   const initialling = opts.pageIndex === INITIAL_PAGES || opts.pageIndex === INITIAL_ALL_PAGES
   const targets = opts.pageIndex === ALL_PAGES || opts.pageIndex === INITIAL_ALL_PAGES

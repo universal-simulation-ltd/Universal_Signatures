@@ -160,6 +160,18 @@ const send: Messages['send'] = {
   'remind_too_soon': 'Bir sonraki hatırlatmayı {time} itibarıyla gönderebilirsiniz',
   'remind_failed': 'Hatırlatma gönderilemedi.',
   'remind_no_email': 'Hatırlatılacak e-posta adresi yok — bunun yerine bağlantıyı kopyalayın.',
+
+  // ── Several signers (2026-12) ──
+  'add_signer': '+ Başka bir imzacı ekle',
+  'signer_n': '{n}. imzacı',
+  'signer_email_n': '{n}. imzacının e-postası',
+  'signer_remove_aria': '{n}. imzacıyı kaldır',
+  'who_label': 'Burayı kim imzalayacak',
+  'signers_any_order': 'Herkes kendi bağlantısını alır ve istediği sırayla imzalayabilir.',
+  'err_same_email': 'Her imzacının farklı bir e-posta adresi olmalı.',
+  'btn_every_place': 'Her imzacıya imzalayacağı bir yer verin',
+  'signed_count': '{total} kişiden {done} kişi imzaladı',
+  'req_moved_on': 'Bu belge açıkken başka biri imzaladı. Bu en güncel kopya: imzanızı yeniden ekleyin.',
 }
 
 export default send

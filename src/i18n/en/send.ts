@@ -160,4 +160,16 @@ export default {
   'remind_too_soon': 'You can send another reminder from {time}',
   'remind_failed': 'Couldn’t send the reminder.',
   'remind_no_email': 'There’s no email address to remind — copy the link instead.',
+
+  // ── Several signers (2026-12) ──
+  'add_signer': '+ Add another signer',
+  'signer_n': 'Signer {n}',
+  'signer_email_n': 'Signer {n}’s email',
+  'signer_remove_aria': 'Remove signer {n}',
+  'who_label': 'Who signs here',
+  'signers_any_order': 'Each gets their own link and can sign in any order.',
+  'err_same_email': 'Each signer needs a different email address.',
+  'btn_every_place': 'Give every signer a place to sign',
+  'signed_count': '{done} of {total} signed',
+  'req_moved_on': 'Someone else signed while you had this open. This is the latest copy: add your signature again.',
 }

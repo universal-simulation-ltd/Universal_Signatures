@@ -1,15 +1,16 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
-import { SignInDialog, useOrg, useSignRequests, useUniversal, useUser, type SignRequest } from '@unisim/sdk'
+import { RadioGroup, SignInDialog, useOrg, useSignRequests, useUniversal, useUser, type SignRequest } from '@unisim/sdk'
 import ErrorBoundary from '../ErrorBoundary'
 import type { Anchor, PlacePoint } from '../../lib/pdf'
 import {
   certificateLink,
   createSignatureRequest,
   emailSignRequest,
-  recipientToken,
   remindSigner,
   revokeSignatureRequest,
+  sentParties,
   signerLink,
+  type SentParty,
   type SignField,
 } from '../../lib/signRequests'
 import { intlLocale, useT, type MessageKey } from '../../i18n'
@@ -33,10 +34,18 @@ const ANCHORS: { id: Anchor; label: MessageKey }[] = [
 ]
 
 // One place to sign, as the sender sets it up.
-interface Spot { page: number; widthPct: number; anchor: Anchor; pos: PlacePoint | null }
-const FIRST_SPOT: Spot = { page: -1, widthPct: 25, anchor: 'bottom-right', pos: null }
+interface Spot { page: number; widthPct: number; anchor: Anchor; pos: PlacePoint | null; signer: number }
+const FIRST_SPOT: Spot = { page: -1, widthPct: 25, anchor: 'bottom-right', pos: null, signer: 0 }
 // Matches MAX_SIGN_FIELDS in lib/pdf.ts (not imported: that module loads on demand).
 const MAX_SPOTS = 10
+const MAX_SIGNERS = 5
+
+// A new place starts in the first corner nothing else on that page is in.
+const CORNERS: Anchor[] = ['bottom-right', 'bottom-left', 'bottom-center', 'mid-right', 'mid-left', 'mid-center', 'top-right', 'top-left', 'top-center']
+const freeAnchor = (spots: Spot[], page: number): Anchor =>
+  CORNERS.find((a) => !spots.some((s) => s.page === page && !s.pos && s.anchor === a)) ?? 'bottom-right'
+
+interface SentResult { to: string; link: string; emailed: 'sent' | 'draft' | 'failed' | 'link'; note?: string }
 
 // The 9-grid as a centre point, for a box `widthPct` wide and about a third as
 // tall. Close enough: the stamp is clamped onto the page whatever the shape.
@@ -103,8 +112,7 @@ export default function SendForSigning({ file, pages }: { file: File | null; pag
   const setPos = (v: PlacePoint | null) => update({ pos: v })
   function addSpot() {
     if (spots.length >= MAX_SPOTS) return
-    // A new place starts on the same page, in a corner the last one isn't in.
-    const next: Spot = { page: cur.page, widthPct: cur.widthPct, anchor: cur.anchor === 'bottom-left' ? 'bottom-right' : 'bottom-left', pos: null }
+    const next: Spot = { page: cur.page, widthPct: cur.widthPct, anchor: freeAnchor(spots, cur.page), pos: null, signer: cur.signer }
     setSpots((list) => [...list, next])
     setActive(spots.length)
   }
@@ -114,11 +122,30 @@ export default function SendForSigning({ file, pages }: { file: File | null; pag
     setActive((a) => (a > i ? a - 1 : a === i ? Math.max(0, i - 1) : a))
   }
   const [pickerOpen, setPickerOpen] = useState(false)
-  const [email, setEmail] = useState('')
+  // One address per signer. A request is for one person unless more are added.
+  const [signers, setSigners] = useState<string[]>([''])
+  const setSigner = (i: number, v: string) => setSigners((list) => list.map((e, j) => (j === i ? v : e)))
+  function addSigner() {
+    if (signers.length >= MAX_SIGNERS || spots.length >= MAX_SPOTS) return
+    // Each new signer gets a place of their own, selected so it can be moved.
+    const next: Spot = { page: cur.page, widthPct: cur.widthPct, anchor: freeAnchor(spots, cur.page), pos: null, signer: signers.length }
+    setSigners((list) => [...list, ''])
+    setSpots((list) => [...list, next])
+    setActive(spots.length)
+  }
+  function removeSigner(i: number) {
+    if (signers.length <= 1) return
+    setSigners((list) => list.filter((_, j) => j !== i))
+    setSpots((list) => {
+      const kept = list.filter((s) => s.signer !== i).map((s) => (s.signer > i ? { ...s, signer: s.signer - 1 } : s))
+      return kept.length ? kept : [FIRST_SPOT]
+    })
+    setActive(0)
+  }
   const [protect, setProtect] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [sent, setSent] = useState<{ to: string; link: string; certId: string; emailed: 'sent' | 'draft' | 'failed'; note?: string } | null>(null)
+  const [sent, setSent] = useState<{ certId: string; results: SentResult[] } | null>(null)
   const [copied, setCopied] = useState<string | null>(null)
   const signHereLabel = t('send.sign_here')
   const signHere = useMemo(() => signHereImage(signHereLabel), [signHereLabel])
@@ -148,8 +175,12 @@ export default function SendForSigning({ file, pages }: { file: File | null; pag
     )
   }
 
-  const fields: SignField[] = spots.map((s) => ({ page: s.page, widthPct: s.widthPct, ...(s.pos ?? anchorPoint(s.anchor, s.widthPct)) }))
-  const validEmail = EMAIL_RE.test(email.trim())
+  const many = signers.length > 1
+  const emails = signers.map((e) => e.trim())
+  const validEmails = emails.every((e) => EMAIL_RE.test(e))
+  const repeated = new Set(emails.map((e) => e.toLowerCase())).size < emails.length
+  const everyoneHasPlace = signers.every((_, i) => spots.some((s) => s.signer === i))
+  const ready = validEmails && !repeated && everyoneHasPlace
 
   async function copy(text: string, key: string) {
     try {
@@ -163,16 +194,26 @@ export default function SendForSigning({ file, pages }: { file: File | null; pag
 
   async function onSend() {
     if (!file || !owner || !user?.email || busy) return
-    const to = email.trim()
-    if (!EMAIL_RE.test(to)) { setError(t('send.err_no_email')); return }
+    if (!validEmails) { setError(t('send.err_no_email')); return }
+    if (!ready) return
     setBusy(true)
     setError(null)
     setSent(null)
     try {
-      const { withSignFields } = await loadPdf()
+      const { partyKey, withSignFields } = await loadPdf()
+      // With several signers each link's token is chosen here, so the PDF can
+      // say which places are whose before it is stored.
+      const tokens = many ? emails.map((email) => ({ email, token: crypto.randomUUID() })) : undefined
+      const keys = tokens ? await Promise.all(tokens.map((s) => partyKey(s.token))) : null
+      const fields: SignField[] = spots.map((s) => ({
+        page: s.page,
+        widthPct: s.widthPct,
+        ...(s.pos ?? anchorPoint(s.anchor, s.widthPct)),
+        ...(keys ? { who: keys[s.signer] } : {}),
+      }))
       const bytes = await withSignFields(await file.arrayBuffer(), fields)
       const created = await createSignatureRequest(supabase, {
-        owner, bytes, fileName: file.name, senderEmail: user.email, recipientEmail: to, protect,
+        owner, bytes, fileName: file.name, senderEmail: user.email, recipientEmail: emails[0], protect, signers: tokens,
       })
       if (!created.ok || !created.token || !created.certId) {
         if (created.error) console.warn('[send for signing]', created.error)
@@ -181,24 +222,27 @@ export default function SendForSigning({ file, pages }: { file: File | null; pag
           : t('send.err_create'))
         return
       }
-      const link = signerLink(created.token)
-      const res = await emailSignRequest(supabase, {
-        to, link, docName: file.name, senderName: user.email, bytes: protect ? undefined : bytes,
-      })
-      if (res.ok) {
-        setSent({ to, link, certId: created.certId, emailed: 'sent' })
-      } else if (res.code === 'not_configured') {
-        // No email provider on the server: hand over a ready-made draft.
-        const subject = t('send.mail_subject', { name: file.name })
-        const body = t('send.mail_body', { name: file.name, link })
-        window.location.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-        setSent({ to, link, certId: created.certId, emailed: 'draft' })
-      } else {
-        setSent({
-          to, link, certId: created.certId, emailed: 'failed',
-          note: res.code === 'rate_limited' ? t('send.err_rate_limited') : res.error,
+      const results: SentResult[] = []
+      for (const [i, to] of emails.entries()) {
+        const link = signerLink(tokens ? tokens[i].token : created.token)
+        const res = await emailSignRequest(supabase, {
+          to, link, docName: file.name, senderName: user.email, bytes: protect ? undefined : bytes,
         })
+        if (res.ok) {
+          results.push({ to, link, emailed: 'sent' })
+        } else if (res.code === 'not_configured' && !many) {
+          // No email provider on the server: hand over a ready-made draft.
+          const subject = t('send.mail_subject', { name: file.name })
+          const body = t('send.mail_body', { name: file.name, link })
+          window.location.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+          results.push({ to, link, emailed: 'draft' })
+        } else if (res.code === 'not_configured') {
+          results.push({ to, link, emailed: 'link' })
+        } else {
+          results.push({ to, link, emailed: 'failed', note: res.code === 'rate_limited' ? t('send.err_rate_limited') : res.error })
+        }
       }
+      setSent({ certId: created.certId, results })
       setListVersion((v) => v + 1)
     } catch (err) {
       setError(err instanceof Error && err.name === 'EncryptedPdfError'
@@ -223,7 +267,7 @@ export default function SendForSigning({ file, pages }: { file: File | null; pag
                     className={`inline-flex items-center rounded-full text-xs font-semibold ring-1 ${i === active ? 'bg-orange-600 text-white ring-orange-600' : 'bg-surface text-ink-2 ring-line-strong'}`}
                   >
                     <button type="button" onClick={() => setActive(i)} aria-pressed={i === active} className="py-1 pl-3 pr-1.5">
-                      {t('send.spot_n', { n: i + 1 })} · {s.page < 0 ? t('send.page_last') : t('send.page_n', { n: s.page + 1 })}
+                      {t('send.spot_n', { n: i + 1 })} · {many ? `${t('send.signer_n', { n: s.signer + 1 })} · ` : ''}{s.page < 0 ? t('send.page_last') : t('send.page_n', { n: s.page + 1 })}
                     </button>
                     <button
                       type="button"
@@ -238,6 +282,15 @@ export default function SendForSigning({ file, pages }: { file: File | null; pag
                 ))}
               </div>
             </div>
+          )}
+          {many && (
+            <RadioGroup
+              className="mb-3"
+              label={t('send.who_label')}
+              options={signers.map((_, i) => ({ value: String(i), label: t('send.signer_n', { n: i + 1 }) }))}
+              value={String(cur.signer)}
+              onChange={(v) => update({ signer: Number(v) })}
+            />
           )}
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
@@ -313,17 +366,43 @@ export default function SendForSigning({ file, pages }: { file: File | null; pag
             </button>
           )}
 
-          <label htmlFor="send-email" className="mt-4 mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted">{t('send.email_label')}</label>
-          <input
-            id="send-email"
-            type="email"
-            inputMode="email"
-            autoComplete="off"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder={t('send.email_placeholder')}
-            className="w-full rounded-md border border-line-strong px-3 py-2 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-accent-ring"
-          />
+          {signers.map((value, i) => (
+            <div key={i} className="mt-4">
+              <label htmlFor={i === 0 ? 'send-email' : `send-email-${i}`} className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted">
+                {many ? t('send.signer_email_n', { n: i + 1 }) : t('send.email_label')}
+              </label>
+              <div className="flex gap-2">
+                <input
+                  id={i === 0 ? 'send-email' : `send-email-${i}`}
+                  type="email"
+                  inputMode="email"
+                  autoComplete="off"
+                  value={value}
+                  onChange={(e) => setSigner(i, e.target.value)}
+                  placeholder={t('send.email_placeholder')}
+                  className="min-w-0 flex-1 rounded-md border border-line-strong px-3 py-2 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-accent-ring"
+                />
+                {many && (
+                  <button
+                    type="button"
+                    onClick={() => removeSigner(i)}
+                    aria-label={t('send.signer_remove_aria', { n: i + 1 })}
+                    title={t('send.signer_remove_aria', { n: i + 1 })}
+                    className={btnQuietSm}
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
+            </div>
+          ))}
+          {signers.length < MAX_SIGNERS && spots.length < MAX_SPOTS && (
+            <button type="button" onClick={addSigner} data-testid="add-signer" className="mt-2 text-xs font-semibold text-accent hover:underline">
+              {t('send.add_signer')}
+            </button>
+          )}
+          {many && <p className="mt-1 text-[11px] text-muted">{t('send.signers_any_order')}</p>}
+          {validEmails && repeated && <p role="alert" className="mt-2 text-sm text-bad">{t('send.err_same_email')}</p>}
 
           <label className="mt-3 flex cursor-pointer items-start gap-2.5 rounded-lg border border-line bg-surface-2/60 p-3">
             <input type="checkbox" checked={protect} onChange={(e) => setProtect(e.target.checked)} className="mt-0.5 h-4 w-4 accent-orange-600" />
@@ -341,11 +420,11 @@ export default function SendForSigning({ file, pages }: { file: File | null; pag
           <button
             type="button"
             onClick={onSend}
-            disabled={busy || !validEmail || !owner}
+            disabled={busy || !ready || !owner}
             className={`${btnPrimary} mt-3 w-full justify-start`}
           >
             <Key><SendIcon /></Key>
-            {busy ? t('send.btn_sending') : !validEmail ? t('send.btn_enter_email') : t('send.btn_send')}
+            {busy ? t('send.btn_sending') : !validEmails ? t('send.btn_enter_email') : !everyoneHasPlace ? t('send.btn_every_place') : t('send.btn_send')}
           </button>
         </>
       ) : (
@@ -354,21 +433,27 @@ export default function SendForSigning({ file, pages }: { file: File | null; pag
 
       <div role="status">
         {sent && (
-          <div className={`mt-3 rounded-lg p-3 ${sent.emailed === 'failed' ? 'bg-warn-soft' : 'bg-good-soft'}`} data-testid="send-result">
-            <p className={`text-xs font-semibold ${sent.emailed === 'failed' ? 'text-warn-strong' : 'text-good-strong'}`}>
-              {sent.emailed === 'sent'
-                ? t('send.result_sent', { email: sent.to })
-                : sent.emailed === 'draft'
-                  ? t('send.result_draft', { email: sent.to })
-                  : t('send.result_failed', { email: sent.to, note: sent.note ?? '' })}
-            </p>
-            <div className="mt-2 flex items-center gap-2">
-              <input readOnly value={sent.link} aria-label={t('send.link_aria')} className="min-w-0 flex-1 rounded-md border border-line bg-surface px-2 py-1.5 text-[11px] text-ink-2" />
-              <button type="button" onClick={() => copy(sent.link, 'new')} className={`${btnSecondarySm} shrink-0`}>
-                {copied === 'new' ? t('send.copied') : t('send.copy_link')}
-              </button>
-            </div>
-            <a href={certificateLink(sent.certId)} target="_blank" rel="noreferrer" className="mt-2 inline-block text-[11px] font-medium text-good-strong underline">
+          <div className={`mt-3 space-y-3 rounded-lg p-3 ${sent.results.some((r) => r.emailed === 'failed') ? 'bg-warn-soft' : 'bg-good-soft'}`} data-testid="send-result">
+            {sent.results.map((r, i) => (
+              <div key={r.link}>
+                <p className={`text-xs font-semibold ${r.emailed === 'failed' ? 'text-warn-strong' : 'text-good-strong'}`}>
+                  {r.emailed === 'sent'
+                    ? t('send.result_sent', { email: r.to })
+                    : r.emailed === 'draft'
+                      ? t('send.result_draft', { email: r.to })
+                      : r.emailed === 'link'
+                        ? r.to
+                        : t('send.result_failed', { email: r.to, note: r.note ?? '' })}
+                </p>
+                <div className="mt-2 flex items-center gap-2">
+                  <input readOnly value={r.link} aria-label={t('send.link_aria')} className="min-w-0 flex-1 rounded-md border border-line bg-surface px-2 py-1.5 text-[11px] text-ink-2" />
+                  <button type="button" onClick={() => copy(r.link, `new-${i}`)} className={`${btnSecondarySm} shrink-0`}>
+                    {copied === `new-${i}` ? t('send.copied') : t('send.copy_link')}
+                  </button>
+                </div>
+              </div>
+            ))}
+            <a href={certificateLink(sent.certId)} target="_blank" rel="noreferrer" className="inline-block text-[11px] font-medium text-good-strong underline">
               {t('send.cert_page_link')}
             </a>
           </div>
@@ -379,9 +464,9 @@ export default function SendForSigning({ file, pages }: { file: File | null; pag
         <SentList
           version={listVersion}
           copied={copied}
-          onCopy={async (r) => {
-            const token = await recipientToken(supabase, r.id)
-            if (token) await copy(signerLink(token), r.id)
+          onCopy={async (r, party) => {
+            const token = party?.party_token ?? (await sentParties(supabase, [r.id]))?.[0]?.party_token
+            if (token) await copy(signerLink(token), party?.party_token ?? r.id)
             else setError(t('send.err_link_not_found'))
           }}
           onRevoke={async (r) => {
@@ -399,7 +484,7 @@ function SentList({
 }: {
   version: number
   copied: string | null
-  onCopy: (r: SignRequest) => Promise<void>
+  onCopy: (r: SignRequest, party?: SentParty) => Promise<void>
   onRevoke: (r: SignRequest) => Promise<void>
 }) {
   // The company's requests plus any personal ones, newest first — including
@@ -412,6 +497,13 @@ function SentList({
   // Per request: what the last Remind said (kept until the list is left).
   const [reminders, setReminders] = useState<Record<string, { busy?: boolean; text?: string; ok?: boolean }>>({})
   const { supabase } = useUniversal()
+  // Who has signed, for the requests with more than one signer.
+  const [parties, setParties] = useState<SentParty[]>([])
+  useEffect(() => {
+    let cancelled = false
+    sentParties(supabase, requests.map((r) => r.id)).then((rows) => { if (!cancelled && rows) setParties(rows) })
+    return () => { cancelled = true }
+  }, [supabase, requests])
   async function remind(r: SignRequest) {
     setReminders((m) => ({ ...m, [r.id]: { busy: true } }))
     const res = await remindSigner(supabase, r.id)
@@ -441,19 +533,41 @@ function SentList({
           {requests.map((r) => {
             const done = r.status === 'completed' || r.status === 'signed'
             const expired = !done && new Date(r.expires_at).getTime() < Date.now()
+            const people = parties.filter((p) => p.request_id === r.id)
+            const several = people.length > 1
             return (
               <li key={r.id} className="rounded-lg border border-line bg-surface-2 p-2.5">
                 <div className="flex items-start justify-between gap-2">
                   <span className="min-w-0">
                     <span className="block truncate text-xs font-medium text-ink" title={r.doc_name ?? ''}>{r.doc_name ?? 'document.pdf'}</span>
                     <span className="block truncate text-[11px] text-muted">
-                      {r.recipient_email ?? '—'} · {new Date(r.created_at).toLocaleDateString(intlLocale(t.lang))}
+                      {several ? t('send.signed_count', { done: people.filter((p) => p.status === 'signed').length, total: people.length }) : r.recipient_email ?? '—'} · {new Date(r.created_at).toLocaleDateString(intlLocale(t.lang))}
                     </span>
                   </span>
                   <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${done ? 'bg-good-chip text-good-strong' : expired ? 'bg-surface-4 text-soft' : 'bg-warn-chip text-warn-strong'}`}>
                     {done ? t('send.status_signed') : expired ? t('send.status_expired') : t('send.status_waiting')}
                   </span>
                 </div>
+                {several && (
+                  <ul className="mt-1.5 space-y-1" data-testid="sent-signers">
+                    {people.map((p) => (
+                      <li key={p.party_token} className="flex items-center justify-between gap-2 text-[11px]">
+                        <span className="min-w-0 truncate text-ink-2">{p.email ?? '—'}</span>
+                        <span className="shrink-0 font-medium">
+                          {p.status === 'signed' ? (
+                            <span className="text-good-strong">{t('send.status_signed')}</span>
+                          ) : expired ? (
+                            <span className="text-muted">{t('send.status_expired')}</span>
+                          ) : (
+                            <button type="button" onClick={() => void onCopy(r, p)} className="text-accent hover:underline">
+                              {copied === p.party_token ? t('send.copied') : t('send.copy_link')}
+                            </button>
+                          )}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {confirming === r.id ? (
                   <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
                     <span className="text-soft">{t('send.withdraw_confirm')}</span>
@@ -474,12 +588,13 @@ function SentList({
                     {done && r.cert_id && (
                       <a href={certificateLink(r.cert_id)} target="_blank" rel="noreferrer" className="text-accent hover:underline">{t('send.certificate')}</a>
                     )}
-                    {!done && !expired && (
+                    {!done && !expired && !several && (
                       <button type="button" onClick={() => void onCopy(r)} className="text-accent hover:underline">
                         {copied === r.id ? t('send.copied') : t('send.copy_link')}
                       </button>
                     )}
-                    {!done && !expired && r.recipient_email && (
+                    {/* The server's reminder reaches a lone signer only. */}
+                    {!done && !expired && !several && r.recipient_email && (
                       <button
                         type="button"
                         onClick={() => void remind(r)}
