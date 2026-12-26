@@ -77,6 +77,12 @@ const verify: Messages['verify'] = {
   'badge_paste_label': 'Bunu sayfanıza yapıştırın',
   'badge_copy': 'Kopyala',
   'badge_copied': 'Kopyalandı ✓',
+
+  // ── Declining to sign (2026-12-26) ──
+  'request_declined': 'Biri bu belgeyi imzalamayı reddetti',
+  'row_declined_by': 'Reddeden',
+  'row_not_signed_by': 'İmzalamayan',
+  'action_declined': 'İmzalamayı reddetti',
 }
 
 export default verify

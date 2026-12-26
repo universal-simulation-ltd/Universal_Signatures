@@ -11,7 +11,9 @@
 //   2. Each signer's page shows only their own place; after one signs, the
 //      other's place is still marked on the copy that went back.
 //   3. A signer whose copy moved on while open is told and gets the new one.
-//   4. The sent list shows who has signed.
+//   4. The sent list shows who has signed, and reminds those who haven't.
+//   5. A signer can decline, asked twice; that ends it for everybody, and the
+//      sender's list says who declined.
 
 import { readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
@@ -123,7 +125,15 @@ async function backend(route) {
     const body = json()
     const party = db.parties.find((p) => p.party_token === body.token)
     const latest = db.files[db.files.length - 1]
-    if (body.action === 'begin') return reply({ ok: true, docName: 'doc.pdf', requireVerification: false, alreadySigned: party?.status === 'signed' })
+    const over = db.requests[0].status === 'declined'
+    if (body.action === 'begin') return reply({ ok: true, docName: 'doc.pdf', requireVerification: false, alreadySigned: party?.status === 'signed', declined: over })
+    if (over) return reply({ ok: false, code: 'declined' }, 409)
+    if (body.action === 'decline') {
+      if (db.failDecline) { db.failDecline = false; return reply({ ok: false, error: 'x' }, 500) }
+      party.status = 'declined'
+      db.requests[0].status = 'declined'
+      return reply({ ok: true })
+    }
     if (body.action === 'load') return reply({ ok: true, docName: 'doc.pdf', signedUrl: `${SUPA}/latest.pdf?v=${db.files.length}`, certId: 'CERT0001' })
     if (body.action === 'submit') {
       db.submits.push(body)
@@ -235,12 +245,60 @@ try {
   await openSend(sender, 'sample.pdf', 'doc.pdf')
   await sender.getByTestId('sent-signers').waitFor({ timeout: 20000 })
   check('the list counts who has signed', (await sender.getByTestId('sent-list').innerText()).includes('1 of 2 signed'))
-  check('no reminder button for several signers', (await sender.getByTestId('remind-signer').count()) === 0)
+  const before = db.emails.length
+  await sender.getByTestId('remind-signer').click()
+  await sender.getByText('Reminder sent').waitFor({ timeout: 10000 })
+  check('one Remind for the whole request', db.emails.length === before + 1 && db.emails[before].action === 'remind' && db.emails[before].requestId === db.requests[0].id)
   if (process.env.E2E_SHOT) await sender.getByTestId('sent-list').screenshot({ path: `${process.env.E2E_SHOT}-list.png` })
+
+  console.log('Declining')
+  db.parties[0].status = 'pending'
+  const [c, d] = [await newPage(false, 375), await newPage(false)]
+  await c.goto(`${BASE}?signdoc=${db.parties[1].party_token}`)
+  await d.goto(`${BASE}?signdoc=${db.parties[0].party_token}`)
+  await d.getByTestId('decline').waitFor({ timeout: 20000 })
+  // Mid-screen: scrolled to the very top it sits under the page's fixed header.
+  const ask = async () => {
+    await c.getByTestId('decline').evaluate((el) => el.scrollIntoView({ block: 'center' }), null, { timeout: 20000 })
+    await c.getByTestId('decline').click()
+  }
+  await ask()
+  await c.waitForTimeout(800)
+  if (process.env.E2E_SHOT) await c.screenshot({ path: `${process.env.E2E_SHOT}-decline.png` })
+  check('the question opens clear of the bottom bar', await c.evaluate(() => document.querySelector('[data-testid=decline-confirm]').getBoundingClientRect().bottom <= document.querySelector('header').getBoundingClientRect().top))
+  check('nothing is sent on the first tap', db.requests[0].status !== 'declined')
+  await c.getByRole('button', { name: 'Go back' }).click()
+  check('Go back puts the question away', (await c.getByTestId('decline-confirm').count()) === 0)
+  await ask()
+  db.failDecline = true
+  const confirm = c.getByTestId('decline-confirm').getByRole('button', { name: 'Decline to sign' })
+  await confirm.click()
+  await c.getByText('That couldn’t be sent').waitFor({ timeout: 10000 })
+  check('a failed try says so and can be tried again', await confirm.isEnabled())
+  await confirm.click()
+  await c.getByTestId('declined').waitFor({ timeout: 10000 })
+  check('the decline went back', db.parties[1].status === 'declined')
+  if (process.env.E2E_SHOT) await c.screenshot({ path: `${process.env.E2E_SHOT}-declined.png` })
+  await c.reload()
+  await c.getByText('Someone declined to sign this document').waitFor({ timeout: 20000 })
+  check('the link then says it is over', (await c.getByTestId('sign-field').count()) === 0)
+  await sign(d)
+  await d.getByText('Someone declined to sign this document').waitFor({ timeout: 20000 })
+  check('the other signer is told, and nothing is signed', db.parties[0].status === 'pending')
+  await sender.reload()
+  await openSend(sender, 'sample.pdf', 'doc.pdf')
+  await sender.getByTestId('sent-signers').waitFor({ timeout: 20000 })
+  const list = await sender.getByTestId('sent-list').innerText()
+  check('the list says who declined', list.includes('Declined') && list.includes('Not signed'), list)
+  check('no reminder once declined', (await sender.getByTestId('remind-signer').count()) === 0)
+  check('it can still be withdrawn', (await sender.getByRole('button', { name: 'Withdraw' }).count()) === 1)
+  if (process.env.E2E_SHOT) await sender.getByTestId('sent-list').screenshot({ path: `${process.env.E2E_SHOT}-declined-list.png` })
   check('no page errors', errors.length === 0, errors.join(' | '))
 } catch (err) {
   check('the run finished', false, err.message)
 } finally {
+  // A file still on its way when the browser closes is not a failure.
+  for (const context of browser.contexts()) await context.unrouteAll({ behavior: 'ignoreErrors' })
   await browser.close()
 }
 process.exit(failures.length ? 1 : 0)

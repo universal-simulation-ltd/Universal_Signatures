@@ -172,6 +172,19 @@ const send: Messages['send'] = {
   'btn_every_place': 'Donnez à chaque signataire un endroit où signer',
   'signed_count': '{done} sur {total} ont signé',
   'req_moved_on': 'Quelqu’un d’autre a signé pendant que ce document était ouvert. Voici la dernière version : ajoutez à nouveau votre signature.',
+
+  // ── Declining to sign (2026-12-26) ──
+  'doc_decline': 'Refuser de signer',
+  'doc_decline_confirm': 'Refuser de signer ? La demande prend fin pour tous ses destinataires, et c’est définitif. L’expéditeur verra que vous avez refusé.',
+  'doc_declining': 'Envoi…',
+  'doc_decline_back': 'Retour',
+  'doc_err_decline': 'L’envoi a échoué. Veuillez réessayer.',
+  'doc_declined_title': 'Vous avez refusé de signer',
+  'doc_declined_body': 'L’expéditeur peut le voir. Vous n’avez rien d’autre à faire ici.',
+  'req_declined': 'Quelqu’un a refusé de signer ce document : il ne peut plus être signé.',
+  'status_declined': 'Refusé',
+  'status_not_signed': 'Non signé',
+  'remind_title_many': 'Renvoyer leur lien par e-mail à tous ceux qui n’ont pas signé (une fois par jour au plus)',
 }
 
 export default send

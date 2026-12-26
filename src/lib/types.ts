@@ -54,7 +54,7 @@ export interface SigningEventResult {
 export interface RequestCertResult {
   cert_id: string
   doc_name: string
-  status: 'pending' | 'signed' | 'partially_signed' | 'completed'
+  status: 'pending' | 'signed' | 'partially_signed' | 'completed' | 'declined'
   created_at: string
   original_sha256: string | null
   latest_sha256: string | null

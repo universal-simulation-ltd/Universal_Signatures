@@ -7,6 +7,7 @@ import { sha256Bytes, trimToInk } from '../../lib/signature'
 import {
   beginSigning,
   certificateLink,
+  declineSigning,
   loadSigning,
   requestSigningCode,
   submitSigned,
@@ -17,7 +18,7 @@ import TypeSignature from './TypeSignature'
 import PhoneSignPanel from './PhoneSignPanel'
 import { CONTAINER } from '../../lib/layout'
 import { useT, type MessageKey } from '../../i18n'
-import { btnPrimary, btnSecondarySm, btnSoft, Key, PenIcon } from '../ui'
+import { btnDangerSm, btnPrimary, btnQuietSm, btnSecondarySm, btnSoft, Key, PenIcon } from '../ui'
 
 const loadPdf = () => import('../../lib/pdf')
 const loadPdfjs = () => import('../../lib/pdfjs')
@@ -35,6 +36,7 @@ type Phase =
   | { kind: 'loading' }
   | { kind: 'ready' }
   | { kind: 'signed'; certId: string | null; completed: boolean }
+  | { kind: 'declined' }
 
 interface Doc {
   name: string
@@ -69,6 +71,7 @@ function messageFor(code: string | undefined): MessageKey {
     case 'deleted': return 'send.req_deleted'
     case 'completed': return 'send.req_completed'
     case 'already_signed': return 'send.req_already_signed'
+    case 'declined': return 'send.req_declined'
     case 'network': return 'send.req_network'
     case 'verification_expired': return 'send.req_verification_expired'
     default: return 'send.req_generic'
@@ -100,6 +103,7 @@ export default function SignRequestPage({ token }: { token: string }) {
     beginSigning(supabase, token).then((b) => {
       if (cancelled) return
       if (!b.ok) { setPhase({ kind: 'failed', message: messageFor(b.code), retry: b.code === 'network' }); return }
+      if (b.declined) { setPhase({ kind: 'failed', message: messageFor('declined') }); return }
       if (b.alreadySigned || b.completed) { setPhase({ kind: 'done-before' }); return }
       if (b.requireVerification) { setPhase({ kind: 'verify', maskedEmail: b.maskedEmail ?? null }); return }
       setPhase({ kind: 'loading' })
@@ -144,7 +148,8 @@ export default function SignRequestPage({ token }: { token: string }) {
   }, [phase.kind, supabase, token, session])
 
   return (
-    <div className={`${CONTAINER} py-6`}>
+    // Room under the last button on a phone: the bottom bar and the corner ribbon sit over the page there.
+    <div className={`${CONTAINER} pt-6 pb-36 sm:pb-6`}>
       <div className="mx-auto max-w-3xl">
         {phase.kind === 'starting' || phase.kind === 'loading' ? (
           <div className="flex items-center gap-2 rounded-xl border border-line bg-surface p-6 text-sm text-muted">
@@ -172,6 +177,11 @@ export default function SignRequestPage({ token }: { token: string }) {
           />
         ) : phase.kind === 'signed' ? (
           <Signed phase={phase} />
+        ) : phase.kind === 'declined' ? (
+          <div role="status" className="rounded-xl border border-line bg-surface p-6" data-testid="declined">
+            <h1 className="text-lg font-bold text-ink">{t('send.doc_declined_title')}</h1>
+            <p className="mt-1 text-sm text-soft">{t('send.doc_declined_body')}</p>
+          </div>
         ) : doc ? (
           <>
           {movedOn && <p role="status" className="mb-4 rounded-xl border border-warn-line bg-warn-soft p-4 text-sm text-warn-strong">{t('send.req_moved_on')}</p>}
@@ -185,12 +195,26 @@ export default function SignRequestPage({ token }: { token: string }) {
                 setPhase({ kind: 'loading' })
                 return null
               }
+              // Ended while this copy was open: there is nothing left to sign.
+              if (!r.ok && r.code === 'declined') { setPhase({ kind: 'failed', message: messageFor('declined') }); return null }
               if (!r.ok) return t(messageFor(r.code))
               setMovedOn(false)
               setPhase({ kind: 'signed', certId: r.cert_id ?? doc.certId, completed: !!r.completed })
               // The signer keeps exactly what was sent back.
               download(bytes, doc.name.replace(/\.pdf$/i, '') + '-signed.pdf')
               return null
+            }}
+            onDecline={async () => {
+              const r = await declineSigning(supabase, token, session)
+              if (r.ok) { setPhase({ kind: 'declined' }); return true }
+              if (r.code === 'verification_required' || r.code === 'verification_expired') {
+                setSession(undefined)
+                setPhase({ kind: 'verify', maskedEmail: null })
+                return true
+              }
+              // Already over (signed by all, declined, withdrawn, expired): say which.
+              if (messageFor(r.code) !== 'send.req_generic' && r.code !== 'network') { setPhase({ kind: 'failed', message: messageFor(r.code) }); return true }
+              return false
             }}
           />
           </>
@@ -313,7 +337,12 @@ function VerifyGate({ token, maskedEmail, onVerified }: { token: string; maskedE
 }
 
 // ── Read and sign ───────────────────────────────────────────────────────────
-function SignDocument({ doc, onSigned }: { doc: Doc; onSigned: (bytes: Uint8Array, pages: number[]) => Promise<string | null> }) {
+function SignDocument({ doc, onSigned, onDecline }: {
+  doc: Doc
+  onSigned: (bytes: Uint8Array, pages: number[]) => Promise<string | null>
+  /** False when it couldn't be sent. */
+  onDecline: () => Promise<boolean>
+}) {
   // The tab row scrolls when a language's words are wider than the phone.
   const tabsHint = useScrollHint<HTMLDivElement>()
   const t = useT()
@@ -500,7 +529,46 @@ function SignDocument({ doc, onSigned }: { doc: Doc; onSigned: (bytes: Uint8Arra
         <p className="mt-2 text-[11px] text-muted">
           {t('send.doc_privacy')}
         </p>
+        <Decline busy={busy} onDecline={onDecline} />
       </div>
+    </div>
+  )
+}
+
+// ── Decline to sign ─────────────────────────────────────────────────────────
+// Asked twice: it ends the request for everybody and can't be undone.
+function Decline({ busy, onDecline }: { busy: boolean; onDecline: () => Promise<boolean> }) {
+  const t = useT()
+  const [asking, setAsking] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [failed, setFailed] = useState(false)
+  if (!asking) {
+    return (
+      <button type="button" disabled={busy} onClick={() => setAsking(true)} className={`${btnQuietSm} mt-3`} data-testid="decline">
+        {t('send.doc_decline')}
+      </button>
+    )
+  }
+  return (
+    <div className="mt-3 rounded-lg border border-line bg-surface-2 p-3" data-testid="decline-confirm" data-reveal-on-open>
+      <p className="text-sm text-ink-2">{t('send.doc_decline_confirm')}</p>
+      <div className="mt-2 flex flex-wrap justify-end gap-2 sm:justify-start">
+        <button
+          type="button"
+          disabled={sending || busy}
+          onClick={async () => {
+            setSending(true); setFailed(false)
+            if (!(await onDecline())) { setSending(false); setFailed(true) }
+          }}
+          className={btnDangerSm}
+        >
+          {sending ? t('send.doc_declining') : t('send.doc_decline')}
+        </button>
+        <button type="button" disabled={sending} onClick={() => { setAsking(false); setFailed(false) }} className={btnQuietSm}>
+          {t('send.doc_decline_back')}
+        </button>
+      </div>
+      {failed && <p role="alert" className="mt-2 text-sm text-bad">{t('send.doc_err_decline')}</p>}
     </div>
   )
 }

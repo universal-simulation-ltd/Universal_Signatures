@@ -172,6 +172,19 @@ const send: Messages['send'] = {
   'btn_every_place': 'Dai a ogni firmatario un punto in cui firmare',
   'signed_count': '{done} di {total} hanno firmato',
   'req_moved_on': 'Qualcun altro ha firmato mentre questo documento era aperto. Questa è la copia più recente: aggiungi di nuovo la tua firma.',
+
+  // ── Declining to sign (2026-12-26) ──
+  'doc_decline': 'Rifiuta di firmare',
+  'doc_decline_confirm': 'Rifiutare di firmare? La richiesta termina per tutti i destinatari e non si può annullare. Il mittente vedrà che hai rifiutato.',
+  'doc_declining': 'Invio…',
+  'doc_decline_back': 'Indietro',
+  'doc_err_decline': 'Invio non riuscito. Riprova.',
+  'doc_declined_title': 'Hai rifiutato di firmare',
+  'doc_declined_body': 'Il mittente può vederlo. Qui non c’è altro da fare.',
+  'req_declined': 'Qualcuno ha rifiutato di firmare questo documento, quindi non può più essere firmato.',
+  'status_declined': 'Rifiutato',
+  'status_not_signed': 'Non firmato',
+  'remind_title_many': 'Invia di nuovo il link via email a chi non ha ancora firmato (al massimo una volta al giorno)',
 }
 
 export default send

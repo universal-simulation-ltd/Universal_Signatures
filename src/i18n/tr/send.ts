@@ -172,6 +172,19 @@ const send: Messages['send'] = {
   'btn_every_place': 'Her imzacıya imzalayacağı bir yer verin',
   'signed_count': '{total} kişiden {done} kişi imzaladı',
   'req_moved_on': 'Bu belge açıkken başka biri imzaladı. Bu en güncel kopya: imzanızı yeniden ekleyin.',
+
+  // ── Declining to sign (2026-12-26) ──
+  'doc_decline': 'İmzalamayı reddet',
+  'doc_decline_confirm': 'İmzalamayı reddediyor musunuz? İstek, gönderildiği herkes için sona erer ve bu geri alınamaz. Gönderen, reddettiğinizi görür.',
+  'doc_declining': 'Gönderiliyor…',
+  'doc_decline_back': 'Geri dön',
+  'doc_err_decline': 'Gönderilemedi. Lütfen yeniden deneyin.',
+  'doc_declined_title': 'İmzalamayı reddettiniz',
+  'doc_declined_body': 'Gönderen bunu görebilir. Burada yapılacak başka bir şey yok.',
+  'req_declined': 'Biri bu belgeyi imzalamayı reddetti, bu yüzden belge artık imzalanamaz.',
+  'status_declined': 'Reddedildi',
+  'status_not_signed': 'İmzalanmadı',
+  'remind_title_many': 'Henüz imzalamayan herkese bağlantısını yeniden e-postayla gönder (günde en fazla bir kez)',
 }
 
 export default send

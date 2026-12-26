@@ -17,6 +17,7 @@ const ACTIONS: Record<string, MessageKey> = {
   text: 'verify.action_text',
   other: 'verify.action_other',
   completed: 'verify.action_completed',
+  declined: 'verify.action_declined',
 }
 
 function formatDay(iso: string | null, locale: string): string | null {
@@ -70,6 +71,11 @@ export default function RequestCertificate({
           <span className="text-lg" aria-hidden="true">✓</span>
           <span className="text-sm font-semibold text-good-strong">{t('verify.verified_request')}</span>
         </div>
+      ) : data.status === 'declined' ? (
+        <div className="flex items-center gap-2 rounded-lg bg-bad-soft px-4 py-3">
+          <span className="text-lg" aria-hidden="true">✗</span>
+          <span className="text-sm font-semibold text-bad-strong">{t('verify.request_declined')}</span>
+        </div>
       ) : (
         <div className="flex items-center gap-2 rounded-lg bg-warn-soft px-4 py-3">
           <span className="text-lg" aria-hidden="true">…</span>
@@ -85,7 +91,7 @@ export default function RequestCertificate({
           {data.parties.map((p, i) => (
             <Row
               key={i}
-              k={p.status === 'signed' ? t('verify.row_signed_by') : t('verify.row_waiting_for')}
+              k={t(p.status === 'signed' ? 'verify.row_signed_by' : p.status === 'declined' ? 'verify.row_declined_by' : data.status === 'declined' ? 'verify.row_not_signed_by' : 'verify.row_waiting_for')}
               v={`${p.email ?? '—'}${p.signed_at ? ` · ${fmt(p.signed_at)}` : ''}`}
             />
           ))}

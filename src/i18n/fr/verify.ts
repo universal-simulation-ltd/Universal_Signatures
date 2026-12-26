@@ -77,6 +77,12 @@ const verify: Messages['verify'] = {
   'badge_paste_label': 'Collez ceci dans votre page',
   'badge_copy': 'Copier',
   'badge_copied': 'Copié ✓',
+
+  // ── Declining to sign (2026-12-26) ──
+  'request_declined': 'Quelqu’un a refusé de signer ce document',
+  'row_declined_by': 'Refusé par',
+  'row_not_signed_by': 'Non signé par',
+  'action_declined': 'A refusé de signer',
 }
 
 export default verify

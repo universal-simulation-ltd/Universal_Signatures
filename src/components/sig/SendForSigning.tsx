@@ -516,9 +516,11 @@ function SentList({
           ? t('send.remind_no_email')
           : res.code === 'rate_limited'
             ? t('send.err_rate_limited')
-            : t('send.remind_failed')
+            : res.code === 'declined'
+              ? t('send.status_declined')
+              : t('send.remind_failed')
     setReminders((m) => ({ ...m, [r.id]: { text, ok: res.ok } }))
-    if (res.code === 'completed' || res.code === 'expired') refresh()
+    if (res.code === 'completed' || res.code === 'declined' || res.code === 'expired') refresh()
   }
   return (
     <div className="mt-5 border-t border-line-soft pt-4" data-testid="sent-list">
@@ -532,7 +534,9 @@ function SentList({
         <ul className="mt-2 space-y-2">
           {requests.map((r) => {
             const done = r.status === 'completed' || r.status === 'signed'
-            const expired = !done && new Date(r.expires_at).getTime() < Date.now()
+            // One signer declining ends it for everybody (platform 0413).
+            const declined = r.status === 'declined'
+            const expired = !done && !declined && new Date(r.expires_at).getTime() < Date.now()
             const people = parties.filter((p) => p.request_id === r.id)
             const several = people.length > 1
             return (
@@ -544,8 +548,8 @@ function SentList({
                       {several ? t('send.signed_count', { done: people.filter((p) => p.status === 'signed').length, total: people.length }) : r.recipient_email ?? '—'} · {new Date(r.created_at).toLocaleDateString(intlLocale(t.lang))}
                     </span>
                   </span>
-                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${done ? 'bg-good-chip text-good-strong' : expired ? 'bg-surface-4 text-soft' : 'bg-warn-chip text-warn-strong'}`}>
-                    {done ? t('send.status_signed') : expired ? t('send.status_expired') : t('send.status_waiting')}
+                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${done ? 'bg-good-chip text-good-strong' : declined ? 'bg-bad-soft text-bad-strong' : expired ? 'bg-surface-4 text-soft' : 'bg-warn-chip text-warn-strong'}`}>
+                    {done ? t('send.status_signed') : declined ? t('send.status_declined') : expired ? t('send.status_expired') : t('send.status_waiting')}
                   </span>
                 </div>
                 {several && (
@@ -556,6 +560,10 @@ function SentList({
                         <span className="shrink-0 font-medium">
                           {p.status === 'signed' ? (
                             <span className="text-good-strong">{t('send.status_signed')}</span>
+                          ) : p.status === 'declined' ? (
+                            <span className="text-bad-strong">{t('send.status_declined')}</span>
+                          ) : declined ? (
+                            <span className="text-muted">{t('send.status_not_signed')}</span>
                           ) : expired ? (
                             <span className="text-muted">{t('send.status_expired')}</span>
                           ) : (
@@ -588,18 +596,18 @@ function SentList({
                     {done && r.cert_id && (
                       <a href={certificateLink(r.cert_id)} target="_blank" rel="noreferrer" className="text-accent hover:underline">{t('send.certificate')}</a>
                     )}
-                    {!done && !expired && !several && (
+                    {!done && !declined && !expired && !several && (
                       <button type="button" onClick={() => void onCopy(r)} className="text-accent hover:underline">
                         {copied === r.id ? t('send.copied') : t('send.copy_link')}
                       </button>
                     )}
-                    {/* The server's reminder reaches a lone signer only. */}
-                    {!done && !expired && !several && r.recipient_email && (
+                    {/* Reaches everybody who hasn't signed yet. */}
+                    {!done && !declined && !expired && (several ? people.some((p) => p.status === 'pending' && p.email) : r.recipient_email) && (
                       <button
                         type="button"
                         onClick={() => void remind(r)}
                         disabled={reminders[r.id]?.busy}
-                        title={t('send.remind_title')}
+                        title={t(several ? 'send.remind_title_many' : 'send.remind_title')}
                         data-testid="remind-signer"
                         className="text-accent hover:underline disabled:opacity-50"
                       >
@@ -608,7 +616,8 @@ function SentList({
                     )}
                     {/* A signed request is the proof behind its certificate, so it
                         stays: deleting it would make the certificate page say
-                        "no record found". Only one still waiting can go. */}
+                        "no record found". Only one still waiting, or
+                        declined, can go. */}
                     {!done && (
                       <button type="button" onClick={() => setConfirming(r.id)} className="text-muted hover:text-bad">
                         {t('send.withdraw')}

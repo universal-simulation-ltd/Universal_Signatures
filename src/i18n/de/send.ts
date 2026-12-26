@@ -174,6 +174,19 @@ const send: Messages['send'] = {
   'btn_every_place': 'Gib allen eine Stelle zum Unterschreiben',
   'signed_count': '{done} von {total} unterschrieben',
   'req_moved_on': 'Jemand anderes hat unterschrieben, während dieses Dokument geöffnet war. Dies ist die neueste Fassung: Bitte fügen Sie Ihre Unterschrift erneut ein.',
+
+  // ── Declining to sign (2026-12-26) ──
+  'doc_decline': 'Unterschrift ablehnen',
+  'doc_decline_confirm': 'Unterschrift ablehnen? Damit endet die Anfrage für alle, an die sie ging, und das lässt sich nicht rückgängig machen. Der Absender sieht, dass Sie abgelehnt haben.',
+  'doc_declining': 'Wird gesendet…',
+  'doc_decline_back': 'Zurück',
+  'doc_err_decline': 'Das konnte nicht gesendet werden. Bitte versuchen Sie es erneut.',
+  'doc_declined_title': 'Sie haben die Unterschrift abgelehnt',
+  'doc_declined_body': 'Der Absender kann das sehen. Hier ist nichts weiter zu tun.',
+  'req_declined': 'Jemand hat die Unterschrift dieses Dokuments abgelehnt. Es kann nicht mehr unterschrieben werden.',
+  'status_declined': 'Abgelehnt',
+  'status_not_signed': 'Nicht unterschrieben',
+  'remind_title_many': 'Allen, die noch nicht unterschrieben haben, den Link erneut mailen (höchstens einmal am Tag)',
 }
 
 export default send

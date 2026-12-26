@@ -233,14 +233,14 @@ export function emailSignRequest(
 export interface RemindResult {
   ok: boolean
   error?: string
-  /** 'too_soon' (with nextAt) · 'no_recipient' · 'completed' · 'expired' ·
+  /** 'too_soon' (with nextAt) · 'no_recipient' · 'completed' · 'declined' · 'expired' ·
    *  'rate_limited' · 'not_configured' · 'network' */
   code?: string
   /** When the next reminder is allowed (ISO). */
   nextAt?: string
 }
 
-/** "Remind": the server emails the stored recipient their link again — at most
+/** "Remind": the server emails everybody who hasn't signed their link again — at most
  *  once a day per request, counted from the first email (platform 0290,
  *  send-sign-request action 'remind'). Only the request id is sent. */
 export function remindSigner(supabase: Supabase, requestId: string): Promise<RemindResult> {
@@ -251,7 +251,7 @@ export interface SentParty {
   request_id: string
   party_token: string
   email: string | null
-  status: 'pending' | 'signed'
+  status: 'pending' | 'signed' | 'declined'
 }
 
 /** The signers of requests already sent: who has signed, and each one's link.
@@ -304,6 +304,8 @@ export interface BeginResult {
   maskedEmail?: string | null
   alreadySigned?: boolean
   completed?: boolean
+  /** Somebody asked to sign declined, which ends the request for everybody (platform 0413). */
+  declined?: boolean
 }
 
 /** What the holding page needs. Inert on the server — no document, no
@@ -350,6 +352,12 @@ export interface LoadResult {
 
 export async function loadSigning(supabase: Supabase, token: string, session?: string): Promise<LoadResult> {
   return invoke<LoadResult>(supabase, 'pdf-sign-request', { action: 'load', token, session, geo: await geoToken() })
+}
+
+/** This signer won't sign: ends the request for everybody (platform 0413). The
+ *  sender sees it in their list and on the certificate; nobody is emailed. */
+export function declineSigning(supabase: Supabase, token: string, session?: string): Promise<{ ok: boolean; error?: string; code?: string }> {
+  return invoke(supabase, 'pdf-sign-request', { action: 'decline', token, session })
 }
 
 export interface SubmitResult {

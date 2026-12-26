@@ -77,4 +77,10 @@ export default {
   'badge_paste_label': 'Paste this into your page',
   'badge_copy': 'Copy',
   'badge_copied': 'Copied ✓',
+
+  // ── Declining to sign (2026-12-26) ──
+  'request_declined': 'Someone declined to sign this document',
+  'row_declined_by': 'Declined by',
+  'row_not_signed_by': 'Not signed by',
+  'action_declined': 'Declined to sign',
 }

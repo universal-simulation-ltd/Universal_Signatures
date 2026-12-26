@@ -171,5 +171,18 @@ const send: Messages['send'] = {
   'btn_every_place': 'Dê a cada signatário um lugar para assinar',
   'signed_count': '{done} de {total} assinaram',
   'req_moved_on': 'Outra pessoa assinou enquanto este documento estava aberto. Esta é a cópia mais recente: adicione sua assinatura novamente.',
+
+  // ── Declining to sign (2026-12-26) ──
+  'doc_decline': 'Recusar a assinatura',
+  'doc_decline_confirm': 'Recusar a assinatura? A solicitação termina para todos que a receberam, e isso não pode ser desfeito. O remetente verá que você recusou.',
+  'doc_declining': 'Enviando…',
+  'doc_decline_back': 'Voltar',
+  'doc_err_decline': 'Não foi possível enviar. Tente de novo.',
+  'doc_declined_title': 'Você recusou a assinatura',
+  'doc_declined_body': 'O remetente pode ver isso. Não há mais nada a fazer aqui.',
+  'req_declined': 'Alguém se recusou a assinar este documento, então ele não pode mais ser assinado.',
+  'status_declined': 'Recusado',
+  'status_not_signed': 'Não assinado',
+  'remind_title_many': 'Enviar o link de novo por e-mail a quem ainda não assinou (no máximo uma vez por dia)',
 }
 export default send

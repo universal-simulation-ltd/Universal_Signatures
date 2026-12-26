@@ -172,4 +172,17 @@ export default {
   'btn_every_place': 'Give every signer a place to sign',
   'signed_count': '{done} of {total} signed',
   'req_moved_on': 'Someone else signed while you had this open. This is the latest copy: add your signature again.',
+
+  // ── Declining to sign (2026-12-26) ──
+  'doc_decline': 'Decline to sign',
+  'doc_decline_confirm': 'Decline to sign? This ends the request for everyone it was sent to, and can’t be undone. The sender will see that you declined.',
+  'doc_declining': 'Sending…',
+  'doc_decline_back': 'Go back',
+  'doc_err_decline': 'That couldn’t be sent. Please try again.',
+  'doc_declined_title': 'You declined to sign',
+  'doc_declined_body': 'The sender can see this. There’s nothing more to do here.',
+  'req_declined': 'Someone declined to sign this document, so it can no longer be signed.',
+  'status_declined': 'Declined',
+  'status_not_signed': 'Not signed',
+  'remind_title_many': 'Email their link again to everyone who hasn’t signed (at most once a day)',
 }
