@@ -134,7 +134,7 @@ export default function SignatureStudio() {
                 </button>
               ) : t('create.studio_title')}
             </h2>
-            <div ref={tabsHint.ref} style={tabsHint.style} className={`u-tabs max-w-full ${folded ? 'hidden' : 'inline-flex'}`}>
+            <div ref={tabsHint.ref} style={tabsHint.style} className={`u-tabs u-tabs--sm max-w-full ${folded ? 'hidden' : 'inline-flex'}`}>
               {modes.map((m) => {
                 const label = t(m.label)
                 // The suite's tray tabs (SDK 0.216, BRANDING.md → Tabs):
