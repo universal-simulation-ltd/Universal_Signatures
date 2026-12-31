@@ -33,6 +33,9 @@ const universalConfig = {
   // platform, no identifier), set explicitly. Web only — there is no phone
   // build. Described in PRIVACY.md and the privacy-and-storage article.
   openCount: true,
+  // The SDK's free Universal ID card after two minutes: not for somebody on a signing link
+  // or checking a certificate.
+  guestPrompt: () => !/[?&](sign|signdoc)=/.test(window.location.search) && !/\/verify\//.test(window.location.pathname),
   cookieDomain: import.meta.env.PROD ? '.unisim.co.uk' : undefined,
   // Local dev runs against an offline "dummy account" by default so the
   // signed-in surfaces (navbar profile, signing certificate, verify) work with no
