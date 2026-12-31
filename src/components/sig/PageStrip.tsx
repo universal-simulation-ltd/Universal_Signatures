@@ -317,9 +317,9 @@ export default function PageStrip({ file, layout, sigPng, sigPage, pos, widthPct
 
       {total > 1 && (
         <div className="mt-2 flex items-center justify-center gap-3 text-xs text-muted">
-          <button type="button" onClick={() => goTo(current - 1)} disabled={current === 0} aria-label={t('sign.viewer_prev')} className="rounded-md px-2 py-1 hover:bg-surface-3 disabled:opacity-30">‹</button>
+          <button type="button" onClick={() => goTo(current - 1)} disabled={current === 0} aria-label={t('sign.viewer_prev')} className="rounded-md h-9 w-9 text-lg leading-none hover:bg-surface-3 disabled:opacity-30">‹</button>
           <span className="tabular-nums">{t('sign.viewer_page', { n: current + 1, total })}</span>
-          <button type="button" onClick={() => goTo(current + 1)} disabled={current >= total - 1} aria-label={t('sign.viewer_next')} className="rounded-md px-2 py-1 hover:bg-surface-3 disabled:opacity-30">›</button>
+          <button type="button" onClick={() => goTo(current + 1)} disabled={current >= total - 1} aria-label={t('sign.viewer_next')} className="rounded-md h-9 w-9 text-lg leading-none hover:bg-surface-3 disabled:opacity-30">›</button>
         </div>
       )}
     </div>

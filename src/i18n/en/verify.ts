@@ -5,9 +5,9 @@ export default {
   'title': 'Signature certificate',
   'certificate_id': 'Certificate {id}', // {id} is the certificate's code
   'verifying': 'Verifying…',
-  'verified_signing': 'Verified — this document was signed via Universal Signatures',
-  'verified_signature': 'Verified — this is a genuine saved signature',
-  'verified_request': 'Verified — this document was signed by everyone it was sent to',
+  'verified_signing': 'Verified: this document was signed via Universal Signatures',
+  'verified_signature': 'Verified: this is a genuine saved signature',
+  'verified_request': 'Verified: this document was signed by everyone it was sent to',
   'request_waiting': 'Sent, and still waiting to be signed',
   'lookup_failed': 'Couldn’t reach the verification service, so this certificate hasn’t been checked yet. Check your connection and try again.',
   'try_again': 'Try again',
@@ -36,14 +36,14 @@ export default {
   'hash_note_signed': 'signed copy', // shown in bold inside the hash notes
 
   // "Is this the document that was signed?" — checking a PDF against the record
-  'check_intro_both': 'Have the signed copy, or the original? Check it against this record — it’s fingerprinted in your browser and never uploaded.',
-  'check_intro_original': 'Have the original PDF? Check it against this record — it’s fingerprinted in your browser and never uploaded.',
+  'check_intro_both': 'Have the signed copy, or the original? Check it against this record. It’s fingerprinted in your browser and never uploaded.',
+  'check_intro_original': 'Have the original PDF? Check it against this record. It’s fingerprinted in your browser and never uploaded.',
   'check_busy': 'Checking…',
   'check_button': 'Check a PDF',
   'check_match_signed': '✓ {name} is the signed copy, byte for byte, exactly as it was produced. Nothing in it has changed since.', // {name} is the file name
   'check_match_original': '✓ {name} is the original document this record was made for, as it was before it was signed.', // {name} is the file name
-  'check_no_match_both': '✗ {name} is neither the signed copy nor the original. If it’s meant to be the signed copy, it has been changed since it was signed — even re-saving or printing it to PDF counts.', // {name} is the file name
-  'check_no_match_original': '✗ {name} doesn’t match this record. A signed copy won’t match either — the record fingerprints the original before the signature went on — so check the unsigned original.', // {name} is the file name
+  'check_no_match_both': '✗ {name} is neither the signed copy nor the original. If it’s meant to be the signed copy, it has been changed since it was signed. Even re-saving or printing it to PDF counts.', // {name} is the file name
+  'check_no_match_original': '✗ {name} doesn’t match this record. A signed copy won’t match either: the record fingerprints the original before the signature went on. So check the unsigned original.', // {name} is the file name
   'check_read_error': 'Couldn’t read that file.',
 
   // A document sent to be signed: activity log and download
@@ -69,11 +69,11 @@ export default {
   'badge_tab_image': 'Image + link',
   'badge_tab_markdown': 'Markdown',
   'badge_desc_live': 'Checks this certificate each time the page is viewed and only then shows “✓ Signed and verified”. Needs a page that allows scripts.',
-  'badge_desc_image': 'For email and sites that don’t allow scripts. The picture can’t check anything itself, so it says “click to verify” — the check happens on this page.',
+  'badge_desc_image': 'For email and sites that don’t allow scripts. The picture can’t check anything itself, so it says “click to verify”. The check happens on this page.',
   'badge_desc_markdown': 'For a README or anywhere else that takes Markdown. A fixed picture, like the image version.',
   'badge_preview_aria': 'Preview',
   'badge_link_text': 'Verify this signature', // link text, also pasted into other people's web pages
-  'badge_image_alt': 'Signed with Universal Signatures — click to verify', // alt text of the badge picture, also pasted into other people's pages
+  'badge_image_alt': 'Signed with Universal Signatures: click to verify', // alt text of the badge picture, also pasted into other people's pages
   'badge_paste_label': 'Paste this into your page',
   'badge_copy': 'Copy',
   'badge_copied': 'Copied ✓',

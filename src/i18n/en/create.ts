@@ -5,7 +5,7 @@ export default {
   'studio_title': 'Create your signature',
   'studio_folded_hint': 'Not needed to send a document. Open this to make one anyway.', // under the folded "Create your signature" title while "Send to be signed" is chosen; the title opens it
   'page_headline': 'Your signature, on any PDF', // page heading above everything; short, one line on a phone
-  'page_lead': 'Draw or type your signature, then sign a PDF with it — free, in this browser, no account needed.', // line under page_headline: what to do first
+  'page_lead': 'Draw or type your signature, then sign a PDF with it. Free, in this browser, no account needed.', // line under page_headline: what to do first
   'mode_draw': 'Draw', // tab: draw the signature by hand
   'mode_type': 'Type', // tab: type the name in a cursive font
   'mode_phone': 'Sign on phone', // tab: draw it on a phone via a QR code
@@ -71,7 +71,7 @@ export default {
   'phone_new_code': 'New code',
   'phone_too_many_pins': 'Too many wrong PINs, so this is a new code. Scan it again.',
   'phone_waiting': 'Waiting for your phone…',
-  'phone_offline_demo': 'Offline demo — connect a real session (VITE_REAL_AUTH=1) or use the deployed app to receive from your phone.', // developer-only message
+  'phone_offline_demo': 'Offline demo: connect a real session (VITE_REAL_AUTH=1) or use the deployed app to receive from your phone.', // developer-only message
   'phone_lightbox_title': 'Point your phone\'s camera at this code',
   'phone_lightbox_hint': 'Then enter this PIN on your phone:', // the PIN follows on its own line
 
@@ -83,7 +83,7 @@ export default {
   'mobile_expired_title': 'This code has expired',
   'mobile_expired_body': 'On your computer, press “Get a new code”, then scan the new code with your phone.', // quotes the desktop button phone_get_new_code
   'mobile_sent_title': 'Signature sent',
-  'mobile_sent_body': 'Go back to the page you scanned the code from — your signature is ready there.',
+  'mobile_sent_body': 'Go back to the page you scanned the code from. Your signature is ready there.',
   'mobile_unconfirmed_body': 'Go back to the page you scanned the code from. If your signature isn’t there, check the code is still showing and scan it again.',
   'mobile_title': 'Sign on your phone',
   'mobile_intro': 'Draw your signature, enter the PIN shown on your computer, then send.',

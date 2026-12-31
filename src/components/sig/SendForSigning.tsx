@@ -545,7 +545,7 @@ function SentList({
                   <span className="min-w-0">
                     <span className="block truncate text-xs font-medium text-ink" title={r.doc_name ?? ''}>{r.doc_name ?? 'document.pdf'}</span>
                     <span className="block truncate text-[11px] text-muted">
-                      {several ? t('send.signed_count', { done: people.filter((p) => p.status === 'signed').length, total: people.length }) : r.recipient_email ?? '—'} · {new Date(r.created_at).toLocaleDateString(intlLocale(t.lang))}
+                      {several ? t('send.signed_count', { done: people.filter((p) => p.status === 'signed').length, total: people.length }) : r.recipient_email ?? '-'} · {new Date(r.created_at).toLocaleDateString(intlLocale(t.lang))}
                     </span>
                   </span>
                   <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${done ? 'bg-good-chip text-good-strong' : declined ? 'bg-bad-soft text-bad-strong' : expired ? 'bg-surface-4 text-soft' : 'bg-warn-chip text-warn-strong'}`}>
@@ -556,7 +556,7 @@ function SentList({
                   <ul className="mt-1.5 space-y-1" data-testid="sent-signers">
                     {people.map((p) => (
                       <li key={p.party_token} className="flex items-center justify-between gap-2 text-[11px]">
-                        <span className="min-w-0 truncate text-ink-2">{p.email ?? '—'}</span>
+                        <span className="min-w-0 truncate text-ink-2">{p.email ?? '-'}</span>
                         <span className="shrink-0 font-medium">
                           {p.status === 'signed' ? (
                             <span className="text-good-strong">{t('send.status_signed')}</span>

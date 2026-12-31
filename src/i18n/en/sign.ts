@@ -6,7 +6,7 @@ export default {
   'mode_group_label': 'Who signs', // aria-label of the two-button switch below
   'mode_self': 'Sign it myself',
   'mode_send': 'Send to be signed',
-  'intro_self': 'Add your signature to a document — it\'s processed in your browser and never uploaded.',
+  'intro_self': 'Add your signature to a document. It\'s processed in your browser and never uploaded.',
   'intro_send': 'Ask someone else to sign a document. They sign in their browser with no account, and you both get a certificate. You don’t need a signature of your own for this.',
 
   // ── The drop circle (small round area — keep these short) ────────────────
@@ -23,7 +23,7 @@ export default {
   'drop_browse_tap': 'or tap to choose', // drop_browse on touch screens
   'signature_first': 'Create your signature first, then add the PDF.', // under the greyed-out drop circle until there is a signature; turns red if a PDF is dropped anyway
   'drop_anywhere_title': 'Drop it anywhere', // full-page overlay while dragging a file
-  'drop_anywhere_hint': 'A PDF — it\'s signed in this browser and never uploaded',
+  'drop_anywhere_hint': 'A PDF. It\'s signed in this browser and never uploaded',
 
   // ── Errors ───────────────────────────────────────────────────────────────
   'error_not_pdf': '{name} isn\'t a PDF.', // {name} is the file name
@@ -48,9 +48,9 @@ export default {
   'position_needs_signature': 'Create a signature to preview placement.',
 
   // ── Options ──────────────────────────────────────────────────────────────
-  'omit_extras': '{bold} — sign this document with the signature alone, without what you added in "Create your signature".', // {bold} is sign.omit_extras_bold
+  'omit_extras': '{bold}: sign this document with the signature alone, without what you added in "Create your signature".', // {bold} is sign.omit_extras_bold
   'omit_extras_bold': 'Leave off the name, date & time',
-  'certificate': '{bold} — appends a certificate page and a QR to the PDF, and saves a free, verifiable record (your email, the file name, a hash of the unsigned original and the time). The page also shows your device\'s clock and timezone, marked as self-reported. The document itself is never uploaded.', // {bold} is sign.certificate_bold
+  'certificate': '{bold}: appends a certificate page and a QR to the PDF, and saves a free, verifiable record (your email, the file name, a hash of the unsigned original and the time). The page also shows your device\'s clock and timezone, marked as self-reported. The document itself is never uploaded.', // {bold} is sign.certificate_bold
   'certificate_bold': 'Add a signing certificate',
   'certificate_sign_in': '{link} to enable verifiable records.', // {link} is sign.certificate_sign_in_link
   'certificate_sign_in_link': 'Sign in with a free Universal ID',
@@ -61,7 +61,7 @@ export default {
   'button_needs_initials': 'Add your initials first',
   'button_sign': 'Sign & download PDF',
   'button_sign_embedded': 'Sign', // embedded in another app: the signed PDF goes back to it, not to Downloads
-  'signed_as': '✓ Signed — downloaded as {name}', // {name} is the downloaded file name
+  'signed_as': '✓ Signed, downloaded as {name}', // {name} is the downloaded file name
   'record_created': '✓ Verifiable record created',
   'record_qr_links_here': 'The signed PDF carries a QR linking here:',
   'record_copy': 'Copy', // copies the verification link

@@ -5,7 +5,7 @@ const sign: Messages['sign'] = {
   'mode_group_label': 'Quem assina',
   'mode_self': 'Eu mesmo assino',
   'mode_send': 'Enviar para assinatura',
-  'intro_self': 'Adicione sua assinatura a um documento — ele é processado no seu navegador e nunca é enviado.',
+  'intro_self': 'Adicione sua assinatura a um documento. Ele é processado no seu navegador e nunca é enviado.',
   'intro_send': 'Peça a outra pessoa para assinar um documento. Ela assina no navegador, sem conta, e vocês dois recebem um certificado. Para isso, não é preciso ter a sua própria assinatura.',
 
   // ── The drop circle (small round area — keep these short) ────────────────
@@ -22,7 +22,7 @@ const sign: Messages['sign'] = {
   'drop_browse_tap': 'ou toque para procurar',
   'signature_first': 'Crie sua assinatura primeiro e depois adicione o PDF.',
   'drop_anywhere_title': 'Solte em qualquer lugar',
-  'drop_anywhere_hint': 'Um PDF — ele é assinado neste navegador e nunca é enviado',
+  'drop_anywhere_hint': 'Um PDF. Ele é assinado neste navegador e nunca é enviado',
 
   // ── Errors ───────────────────────────────────────────────────────────────
   'error_not_pdf': '{name} não é um PDF.',
@@ -47,9 +47,9 @@ const sign: Messages['sign'] = {
   'position_needs_signature': 'Crie uma assinatura para visualizar o posicionamento.',
 
   // ── Options ──────────────────────────────────────────────────────────────
-  'omit_extras': '{bold} — assine este documento só com a assinatura, sem o que você adicionou em “Crie sua assinatura”.',
+  'omit_extras': '{bold}: assine este documento só com a assinatura, sem o que você adicionou em “Crie sua assinatura”.',
   'omit_extras_bold': 'Deixar de fora o nome, a data e a hora',
-  'certificate': '{bold} — acrescenta ao PDF uma página de certificado e um QR, e salva um registro verificável gratuito (seu e-mail, o nome do arquivo, um hash do original não assinado e a hora). A página também mostra o relógio e o fuso horário do seu dispositivo, marcados como informados pelo próprio dispositivo. O documento em si nunca é enviado.',
+  'certificate': '{bold}: acrescenta ao PDF uma página de certificado e um QR, e salva um registro verificável gratuito (seu e-mail, o nome do arquivo, um hash do original não assinado e a hora). A página também mostra o relógio e o fuso horário do seu dispositivo, marcados como informados pelo próprio dispositivo. O documento em si nunca é enviado.',
   'certificate_bold': 'Adicionar um certificado de assinatura',
   'certificate_sign_in': '{link} para ativar os registros verificáveis.',
   'certificate_sign_in_link': 'Entre com um Universal ID gratuito',
@@ -60,7 +60,7 @@ const sign: Messages['sign'] = {
   'button_needs_initials': 'Adicione suas iniciais primeiro',
   'button_sign': 'Assinar e baixar o PDF',
   'button_sign_embedded': 'Assinar',
-  'signed_as': '✓ Assinado — baixado como {name}',
+  'signed_as': '✓ Assinado, baixado como {name}',
   'record_created': '✓ Registro verificável criado',
   'record_qr_links_here': 'O PDF assinado traz um QR com link para cá:',
   'record_copy': 'Copiar',

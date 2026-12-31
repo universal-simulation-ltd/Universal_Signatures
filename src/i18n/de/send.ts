@@ -2,12 +2,12 @@ import type { Messages } from '../en'
 
 const send: Messages['send'] = {
   // ── Sender: send a PDF to someone to sign ──────────────────────────────────
-  'signed_out_intro': 'Sende ein PDF an jemanden zum Unterschreiben – die Person unterschreibt im Browser, ohne Konto, und ihr bekommt beide ein Zertifikat. Zum Senden brauchst du eine kostenlose {id}, damit die unterschreibende Person weiß, von wem es kommt.',
+  'signed_out_intro': 'Sende ein PDF an jemanden zum Unterschreiben. Die Person unterschreibt im Browser, ohne Konto, und ihr bekommt beide ein Zertifikat. Zum Senden brauchst du eine kostenlose {id}, damit die unterschreibende Person weiß, von wem es kommt.',
   'signed_out_cta': 'Mit Universal ID registrieren / anmelden →',
-  'unverified': 'Bestätige zuerst deine E-Mail-Adresse – Dokumente werden nur von bestätigten Adressen gesendet. Verwende den Link in der E-Mail, die wir dir bei der Registrierung geschickt haben, oder {link}, um sie erneut zu senden.',
+  'unverified': 'Bestätige zuerst deine E-Mail-Adresse. Dokumente werden nur von bestätigten Adressen gesendet. Verwende den Link in der E-Mail, die wir dir bei der Registrierung geschickt haben, oder {link}, um sie erneut zu senden.',
   'unverified_link': 'öffne deine Universal ID',
 
-  'err_copy': 'Kopieren fehlgeschlagen – markiere den Link und kopiere ihn selbst.',
+  'err_copy': 'Kopieren fehlgeschlagen. Markiere den Link und kopiere ihn selbst.',
   'err_no_email': 'Gib die E-Mail-Adresse der unterschreibenden Person ein.',
   'err_storage_full': 'Das Dokument kann gerade nicht gespeichert werden. Bitte versuche es später erneut.',
   'err_create': 'Die Anfrage konnte nicht erstellt werden. Bitte versuche es erneut.',
@@ -45,7 +45,7 @@ const send: Messages['send'] = {
 
   'email_label': 'E-Mail der unterschreibenden Person',
   'email_placeholder': 'name@example.com',
-  'protect_label': '{title} – die Person gibt die Adresse ein und dann einen Code, den wir an sie senden. So kann ein weitergeleiteter Link nicht zum Unterschreiben verwendet werden. Das PDF wird nicht an die E-Mail angehängt.',
+  'protect_label': '{title}: Die Person gibt die Adresse ein und dann einen Code, den wir an sie senden. So kann ein weitergeleiteter Link nicht zum Unterschreiben verwendet werden. Das PDF wird nicht an die E-Mail angehängt.',
   'protect_title': 'Vor dem Öffnen die E-Mail-Adresse bestätigen lassen',
   'storage_note': 'Das PDF wird gespeichert, damit die Person es öffnen kann, und der Link ist 30 Tage gültig. Wer unterschrieben hat, wann, und die Fingerabdrücke des Originals und der unterschriebenen Kopie stehen auf einer öffentlichen Zertifikatsseite. Du kannst die Anfrage jederzeit in der Liste unten zurückziehen.',
 
@@ -119,7 +119,7 @@ const send: Messages['send'] = {
 
   // ── Signer: read and sign ──────────────────────────────────────────────────
   'doc_title': '{name} unterschreiben',
-  'doc_intro': 'Sie wurden gebeten, dieses Dokument zu unterschreiben. Lesen Sie es und fügen Sie dann unten Ihre Unterschrift hinzu – sie kommt auf {link}.',
+  'doc_intro': 'Sie wurden gebeten, dieses Dokument zu unterschreiben. Lesen Sie es und fügen Sie dann unten Ihre Unterschrift hinzu. Sie kommt auf {link}.',
   'doc_intro_link': 'Seite {page}, an die markierte Stelle',
   'doc_download': 'Herunterladen, um es in Ihrem eigenen PDF-Viewer zu lesen',
   'doc_aria': 'Das Dokument',
@@ -161,7 +161,7 @@ const send: Messages['send'] = {
   'remind_title': 'Dem Unterzeichner den Link erneut mailen (höchstens einmal am Tag)',
   'remind_too_soon': 'Eine weitere Erinnerung ist ab {time} möglich',
   'remind_failed': 'Die Erinnerung konnte nicht gesendet werden.',
-  'remind_no_email': 'Keine E-Mail-Adresse zum Erinnern – kopiere stattdessen den Link.',
+  'remind_no_email': 'Keine E-Mail-Adresse zum Erinnern. Kopiere stattdessen den Link.',
 
   // ── Several signers (2026-12) ──
   'add_signer': '+ Weitere Person hinzufügen',

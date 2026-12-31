@@ -5,7 +5,7 @@ const create: Messages['create'] = {
   'studio_title': 'Erstelle deine Unterschrift',
   'studio_folded_hint': 'Zum Senden eines Dokuments nicht nötig. Öffne diesen Bereich, um trotzdem eine zu erstellen.',
   'page_headline': 'Deine Unterschrift, auf jedem PDF',
-  'page_lead': 'Zeichne oder tippe deine Unterschrift und unterschreibe damit ein PDF – kostenlos, in diesem Browser, ohne Konto.',
+  'page_lead': 'Zeichne oder tippe deine Unterschrift und unterschreibe damit ein PDF. Kostenlos, in diesem Browser, ohne Konto.',
   'mode_draw': 'Zeichnen',
   'mode_type': 'Tippen',
   'mode_phone': 'Auf dem Handy',

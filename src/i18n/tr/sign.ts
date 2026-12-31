@@ -6,7 +6,7 @@ const sign: Messages['sign'] = {
   'mode_group_label': 'Kim imzalıyor',
   'mode_self': 'Kendim imzalayacağım',
   'mode_send': 'İmzaya gönder',
-  'intro_self': 'Bir belgeye imzanızı ekleyin — tarayıcınızda işlenir ve asla karşıya yüklenmez.',
+  'intro_self': 'Bir belgeye imzanızı ekleyin. Tarayıcınızda işlenir ve asla karşıya yüklenmez.',
   'intro_send': 'Bir belgeyi başka birine imzalatın. Hesap gerekmeden tarayıcısında imzalar ve ikiniz de bir sertifika alırsınız. Bunun için kendi imzanız gerekmez.',
 
   // The drop circle (keep short)
@@ -23,7 +23,7 @@ const sign: Messages['sign'] = {
   'drop_browse_tap': 'veya göz atmak için dokunun',
   'signature_first': 'Önce imzanızı oluşturun, ardından PDF’yi ekleyin.',
   'drop_anywhere_title': 'Herhangi bir yere bırakın',
-  'drop_anywhere_hint': 'Bir PDF — bu tarayıcıda imzalanır ve asla karşıya yüklenmez',
+  'drop_anywhere_hint': 'Bir PDF. Bu tarayıcıda imzalanır ve asla karşıya yüklenmez',
 
   // Errors
   'error_not_pdf': '{name} bir PDF değil.',
@@ -48,9 +48,9 @@ const sign: Messages['sign'] = {
   'position_needs_signature': 'Yerleşimi önizlemek için bir imza oluşturun.',
 
   // Options
-  'omit_extras': '{bold} — bu belgeyi, “İmzanızı oluşturun” bölümünde eklediklerinizi katmadan yalnızca imzayla imzalayın.',
+  'omit_extras': '{bold}: bu belgeyi, “İmzanızı oluşturun” bölümünde eklediklerinizi katmadan yalnızca imzayla imzalayın.',
   'omit_extras_bold': 'Ad, tarih ve saati ekleme',
-  'certificate': '{bold} — PDF’e bir sertifika sayfası ve bir QR ekler, ücretsiz ve doğrulanabilir bir kayıt saklar (e-posta adresiniz, dosya adı, imzasız orijinalin karması ve zaman). Sayfada ayrıca cihazınızın saati ve saat dilimi, kullanıcı beyanı olarak işaretlenmiş şekilde gösterilir. Belgenin kendisi asla karşıya yüklenmez.',
+  'certificate': '{bold}: PDF’e bir sertifika sayfası ve bir QR ekler, ücretsiz ve doğrulanabilir bir kayıt saklar (e-posta adresiniz, dosya adı, imzasız orijinalin karması ve zaman). Sayfada ayrıca cihazınızın saati ve saat dilimi, kullanıcı beyanı olarak işaretlenmiş şekilde gösterilir. Belgenin kendisi asla karşıya yüklenmez.',
   'certificate_bold': 'İmzalama sertifikası ekle',
   'certificate_sign_in': 'Doğrulanabilir kayıtları etkinleştirmek için {link}.',
   'certificate_sign_in_link': 'ücretsiz bir Universal ID ile giriş yapın',
@@ -61,7 +61,7 @@ const sign: Messages['sign'] = {
   'button_needs_initials': 'Önce parafınızı ekleyin',
   'button_sign': 'İmzala ve PDF’i indir',
   'button_sign_embedded': 'İmzala',
-  'signed_as': '✓ İmzalandı — {name} olarak indirildi',
+  'signed_as': '✓ İmzalandı, {name} olarak indirildi',
   'record_created': '✓ Doğrulanabilir kayıt oluşturuldu',
   'record_qr_links_here': 'İmzalı PDF, buraya bağlanan bir QR içerir:',
   'record_copy': 'Kopyala',

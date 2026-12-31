@@ -1,12 +1,12 @@
 import type { Messages } from '../en'
 const send: Messages['send'] = {
   // ── Sender: send a PDF to someone to sign ──────────────────────────────────
-  'signed_out_intro': 'Envie um PDF para alguém assinar — a pessoa assina no navegador, sem precisar de conta, e vocês dois recebem um certificado. Para enviar, você precisa de um {id} gratuito, para que o signatário saiba de quem veio.',
+  'signed_out_intro': 'Envie um PDF para alguém assinar. A pessoa assina no navegador, sem precisar de conta, e vocês dois recebem um certificado. Para enviar, você precisa de um {id} gratuito, para que o signatário saiba de quem veio.',
   'signed_out_cta': 'Criar / entrar com o Universal ID →',
-  'unverified': 'Confirme seu endereço de e-mail primeiro — os documentos só são enviados de endereços confirmados. Use o link do e-mail que enviamos quando você se cadastrou, ou {link} para recebê-lo de novo.',
+  'unverified': 'Confirme seu endereço de e-mail primeiro. Os documentos só são enviados de endereços confirmados. Use o link do e-mail que enviamos quando você se cadastrou, ou {link} para recebê-lo de novo.',
   'unverified_link': 'abra seu Universal ID',
 
-  'err_copy': 'Não foi possível copiar — selecione o link e copie-o você mesmo.',
+  'err_copy': 'Não foi possível copiar. Selecione o link e copie-o você mesmo.',
   'err_no_email': 'Digite o e-mail do signatário.',
   'err_storage_full': 'Não foi possível armazenar o documento agora. Tente novamente mais tarde.',
   'err_create': 'Não foi possível criar a solicitação. Tente novamente.',
@@ -43,7 +43,7 @@ const send: Messages['send'] = {
 
   'email_label': 'E-mail do signatário',
   'email_placeholder': 'nome@exemplo.com',
-  'protect_label': '{title} — a pessoa digita o endereço e insere um código que enviamos para ele, então um link encaminhado não pode ser usado para assinar. O PDF não vai anexado ao e-mail.',
+  'protect_label': '{title}: a pessoa digita o endereço e insere um código que enviamos para ele, então um link encaminhado não pode ser usado para assinar. O PDF não vai anexado ao e-mail.',
   'protect_title': 'Pedir que confirme o endereço de e-mail antes de abrir',
   'storage_note': 'O PDF fica armazenado para que a pessoa possa abri-lo, e o link vale por 30 dias. Quem assinou, quando, e as impressões digitais do original e da cópia assinada vão para uma página de certificado pública. Você pode cancelar o envio na lista abaixo a qualquer momento.',
 
@@ -116,7 +116,7 @@ const send: Messages['send'] = {
 
   // ── Signer: read and sign ──────────────────────────────────────────────────
   'doc_title': 'Assinar {name}',
-  'doc_intro': 'Pediram que você assine este documento. Leia-o e depois adicione sua assinatura abaixo — ela vai na {link}.',
+  'doc_intro': 'Pediram que você assine este documento. Leia-o e depois adicione sua assinatura abaixo. Ela vai na {link}.',
   'doc_intro_link': 'página {page}, onde está marcado',
   'doc_download': 'Baixe para ler no seu próprio leitor de PDF',
   'doc_aria': 'O documento',
@@ -158,7 +158,7 @@ const send: Messages['send'] = {
   'remind_title': 'Enviar o link de novo ao signatário por e-mail (no máximo uma vez por dia)',
   'remind_too_soon': 'Você pode enviar outro lembrete a partir de {time}',
   'remind_failed': 'Não foi possível enviar o lembrete.',
-  'remind_no_email': 'Não há e-mail para lembrar — copie o link.',
+  'remind_no_email': 'Não há e-mail para lembrar. Copie o link.',
 
   // ── Several signers (2026-12) ──
   'add_signer': '+ Adicionar outro signatário',

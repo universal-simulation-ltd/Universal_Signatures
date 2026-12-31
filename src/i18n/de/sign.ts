@@ -6,7 +6,7 @@ const sign: Messages['sign'] = {
   'mode_group_label': 'Wer unterschreibt',
   'mode_self': 'Selbst unterschreiben',
   'mode_send': 'Zum Unterschreiben senden',
-  'intro_self': 'Füge einem Dokument deine Unterschrift hinzu – es wird in deinem Browser verarbeitet und nie hochgeladen.',
+  'intro_self': 'Füge einem Dokument deine Unterschrift hinzu. Es wird in deinem Browser verarbeitet und nie hochgeladen.',
   'intro_send': 'Bitte jemand anderen, ein Dokument zu unterschreiben. Die Person unterschreibt ohne Konto im Browser, und ihr bekommt beide ein Zertifikat. Dafür brauchst du keine eigene Unterschrift.',
 
   // ── The drop circle (small round area — keep these short) ────────────────
@@ -23,7 +23,7 @@ const sign: Messages['sign'] = {
   'drop_browse_tap': 'oder zum Durchsuchen tippen',
   'signature_first': 'Erstelle zuerst deine Unterschrift und füge dann das PDF hinzu.',
   'drop_anywhere_title': 'Irgendwo ablegen',
-  'drop_anywhere_hint': 'Ein PDF – es wird in diesem Browser unterschrieben und nie hochgeladen',
+  'drop_anywhere_hint': 'Ein PDF. Es wird in diesem Browser unterschrieben und nie hochgeladen',
 
   // ── Errors ───────────────────────────────────────────────────────────────
   'error_not_pdf': '{name} ist kein PDF.',
@@ -48,9 +48,9 @@ const sign: Messages['sign'] = {
   'position_needs_signature': 'Erstelle eine Unterschrift, um die Platzierung in der Vorschau zu sehen.',
 
   // ── Options ──────────────────────────────────────────────────────────────
-  'omit_extras': '{bold} – unterschreibe dieses Dokument nur mit der Unterschrift, ohne das, was du unter „Erstelle deine Unterschrift“ hinzugefügt hast.',
+  'omit_extras': '{bold}: unterschreibe dieses Dokument nur mit der Unterschrift, ohne das, was du unter „Erstelle deine Unterschrift“ hinzugefügt hast.',
   'omit_extras_bold': 'Name, Datum & Uhrzeit weglassen',
-  'certificate': '{bold} – hängt eine Zertifikatsseite und einen QR-Code an das PDF an und speichert einen kostenlosen, überprüfbaren Eintrag (deine E-Mail-Adresse, den Dateinamen, einen Hash des nicht unterschriebenen Originals und den Zeitpunkt). Die Seite zeigt außerdem Uhrzeit und Zeitzone deines Geräts, als Selbstauskunft gekennzeichnet. Das Dokument selbst wird nie hochgeladen.',
+  'certificate': '{bold}: hängt eine Zertifikatsseite und einen QR-Code an das PDF an und speichert einen kostenlosen, überprüfbaren Eintrag (deine E-Mail-Adresse, den Dateinamen, einen Hash des nicht unterschriebenen Originals und den Zeitpunkt). Die Seite zeigt außerdem Uhrzeit und Zeitzone deines Geräts, als Selbstauskunft gekennzeichnet. Das Dokument selbst wird nie hochgeladen.',
   'certificate_bold': 'Signaturzertifikat hinzufügen',
   'certificate_sign_in': '{link}, um überprüfbare Einträge zu aktivieren.',
   'certificate_sign_in_link': 'Melde dich mit einer kostenlosen Universal ID an',
@@ -61,7 +61,7 @@ const sign: Messages['sign'] = {
   'button_needs_initials': 'Füge zuerst deine Initialen hinzu',
   'button_sign': 'Unterschreiben & PDF herunterladen',
   'button_sign_embedded': 'Unterschreiben',
-  'signed_as': '✓ Unterschrieben – heruntergeladen als {name}',
+  'signed_as': '✓ Unterschrieben, heruntergeladen als {name}',
   'record_created': '✓ Überprüfbarer Eintrag erstellt',
   'record_qr_links_here': 'Das unterschriebene PDF trägt einen QR-Code, der hierher verlinkt:',
   'record_copy': 'Kopieren',

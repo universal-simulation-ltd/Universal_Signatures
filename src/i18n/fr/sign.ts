@@ -6,7 +6,7 @@ const sign: Messages['sign'] = {
   'mode_group_label': 'Qui signe',
   'mode_self': 'Le signer moi-même',
   'mode_send': 'Envoyer pour signature',
-  'intro_self': 'Ajoutez votre signature à un document — il est traité dans votre navigateur et n’est jamais envoyé en ligne.',
+  'intro_self': 'Ajoutez votre signature à un document. Il est traité dans votre navigateur et n’est jamais envoyé en ligne.',
   'intro_send': 'Demandez à quelqu’un d’autre de signer un document. Il signe dans son navigateur, sans compte, et vous recevez tous deux un certificat. Vous n’avez pas besoin de votre propre signature pour cela.',
 
   // The drop circle (keep short)
@@ -23,7 +23,7 @@ const sign: Messages['sign'] = {
   'drop_browse_tap': 'ou touchez pour parcourir',
   'signature_first': 'Créez d’abord votre signature, puis ajoutez le PDF.',
   'drop_anywhere_title': 'Déposez-le n’importe où',
-  'drop_anywhere_hint': 'Un PDF — il est signé dans ce navigateur et n’est jamais envoyé en ligne',
+  'drop_anywhere_hint': 'Un PDF. Il est signé dans ce navigateur et n’est jamais envoyé en ligne',
 
   // Errors
   'error_not_pdf': '{name} n’est pas un PDF.',
@@ -48,9 +48,9 @@ const sign: Messages['sign'] = {
   'position_needs_signature': 'Créez une signature pour prévisualiser son emplacement.',
 
   // Options
-  'omit_extras': '{bold} — signer ce document avec la signature seule, sans ce que vous avez ajouté dans « Créez votre signature ».',
+  'omit_extras': '{bold} : signer ce document avec la signature seule, sans ce que vous avez ajouté dans « Créez votre signature ».',
   'omit_extras_bold': 'Ne pas inclure le nom, la date et l’heure',
-  'certificate': '{bold} — ajoute au PDF une page de certificat et un code QR, et enregistre un enregistrement vérifiable gratuit (votre adresse e-mail, le nom du fichier, une empreinte de l’original non signé et l’heure). La page indique aussi l’horloge et le fuseau horaire de votre appareil, signalés comme déclarés par vous. Le document lui-même n’est jamais envoyé en ligne.',
+  'certificate': '{bold} : ajoute au PDF une page de certificat et un code QR, et enregistre un enregistrement vérifiable gratuit (votre adresse e-mail, le nom du fichier, une empreinte de l’original non signé et l’heure). La page indique aussi l’horloge et le fuseau horaire de votre appareil, signalés comme déclarés par vous. Le document lui-même n’est jamais envoyé en ligne.',
   'certificate_bold': 'Ajouter un certificat de signature',
   'certificate_sign_in': '{link} pour activer les enregistrements vérifiables.',
   'certificate_sign_in_link': 'Connectez-vous avec un Universal ID gratuit',
@@ -61,7 +61,7 @@ const sign: Messages['sign'] = {
   'button_needs_initials': 'Ajoutez d’abord vos initiales',
   'button_sign': 'Signer et télécharger le PDF',
   'button_sign_embedded': 'Signer',
-  'signed_as': '✓ Signé — téléchargé sous le nom {name}',
+  'signed_as': '✓ Signé, téléchargé sous le nom {name}',
   'record_created': '✓ Enregistrement vérifiable créé',
   'record_qr_links_here': 'Le PDF signé porte un code QR qui renvoie ici :',
   'record_copy': 'Copier',

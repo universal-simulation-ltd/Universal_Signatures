@@ -245,13 +245,13 @@ try {
   await page.route('**/rest/v1/rpc/verify_pdf_sign_cert*', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":false}' }))
   await page.route('**/rest/v1/rpc/verify_signature_cert*', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([{ signer_name: 'Alex Morgan', org_name: null, signature_hash: 'f'.repeat(64), created_at: '2026-10-05T10:00:00Z' }]) }))
   await page.goto(`${BASE}verify/${cert}`, { waitUntil: 'domcontentloaded' })
-  await page.getByText('Verified — this is a genuine saved signature').waitFor({ timeout: 20000 })
+  await page.getByText('Verified: this is a genuine saved signature').waitFor({ timeout: 20000 })
   check('a saved-signature certificate still verifies', await page.getByText('Alex Morgan').isVisible())
   await page.unrouteAll({ behavior: 'ignoreErrors' })
 
   if (REAL_CERT) {
     await page.goto(`${BASE}verify/${REAL_CERT}`, { waitUntil: 'domcontentloaded' })
-    const ok = await page.getByText('Verified — this is a genuine saved signature').waitFor({ timeout: 20000 }).then(() => true, () => false)
+    const ok = await page.getByText('Verified: this is a genuine saved signature').waitFor({ timeout: 20000 }).then(() => true, () => false)
     check('a real saved-signature certificate verifies against production', ok)
   }
 

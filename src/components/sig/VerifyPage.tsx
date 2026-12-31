@@ -59,7 +59,7 @@ export default function VerifyPage({ certId }: { certId: string }) {
               <span className="u-box__key">{t('send.certificate')} · SHA-256</span>
               <dl className="divide-y divide-line-soft">
                 <Row k={t('verify.row_signed_by')} v={result.data.signer_email} />
-                <Row k={t('verify.row_organisation')} v={result.data.org_name ?? '—'} />
+                <Row k={t('verify.row_organisation')} v={result.data.org_name ?? '-'} />
                 <Row k={t('verify.row_document')} v={result.data.original_filename} />
                 <Row k={t('verify.row_signed')} v={fmt(result.data.created_at)} />
                 <Row k={t('verify.row_original_hash')} v={result.data.document_hash} mono />
@@ -88,8 +88,8 @@ export default function VerifyPage({ certId }: { certId: string }) {
             <div className="u-box u-box--key mt-6 px-4 pb-1 pt-3 text-sm">
               <span className="u-box__key">{t('send.certificate')} · SHA-256</span>
               <dl className="divide-y divide-line-soft">
-                <Row k={t('verify.row_signer')} v={result.data.signer_name ?? '—'} />
-                <Row k={t('verify.row_organisation')} v={result.data.org_name ?? '—'} />
+                <Row k={t('verify.row_signer')} v={result.data.signer_name ?? '-'} />
+                <Row k={t('verify.row_organisation')} v={result.data.org_name ?? '-'} />
                 <Row k={t('verify.row_saved')} v={fmt(result.data.created_at)} />
                 <Row k={t('verify.row_signature_hash')} v={result.data.signature_hash} mono />
               </dl>

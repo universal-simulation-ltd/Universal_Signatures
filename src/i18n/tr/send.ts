@@ -2,12 +2,12 @@ import type { Messages } from '../en'
 
 const send: Messages['send'] = {
   // Sender: send a PDF to someone to sign
-  'signed_out_intro': 'Bir PDF’i birine imzaya gönderin — hesap gerekmeden tarayıcısında imzalar ve ikiniz de bir sertifika alırsınız. Göndermek için ücretsiz bir {id} gerekir; böylece imzalayan kişi belgenin kimden geldiğini bilir.',
+  'signed_out_intro': 'Bir PDF’i birine imzaya gönderin. Hesap gerekmeden tarayıcısında imzalar ve ikiniz de bir sertifika alırsınız. Göndermek için ücretsiz bir {id} gerekir; böylece imzalayan kişi belgenin kimden geldiğini bilir.',
   'signed_out_cta': 'Universal ID oluşturun / giriş yapın →',
-  'unverified': 'Önce e-posta adresinizi onaylayın — belgeler yalnızca onaylanmış adreslerden gönderilir. Kaydolduğunuzda gönderdiğimiz e-postadaki bağlantıyı kullanın veya yeniden göndermek için {link}.',
+  'unverified': 'Önce e-posta adresinizi onaylayın. Belgeler yalnızca onaylanmış adreslerden gönderilir. Kaydolduğunuzda gönderdiğimiz e-postadaki bağlantıyı kullanın veya yeniden göndermek için {link}.',
   'unverified_link': 'Universal ID’nizi açın',
 
-  'err_copy': 'Kopyalanamadı — bağlantıyı seçip kendiniz kopyalayın.',
+  'err_copy': 'Kopyalanamadı. Bağlantıyı seçip kendiniz kopyalayın.',
   'err_no_email': 'İmzalayacak kişinin e-posta adresini girin.',
   'err_storage_full': 'Belge şu anda saklanamadı. Lütfen daha sonra yeniden deneyin.',
   'err_create': 'İstek oluşturulamadı. Lütfen yeniden deneyin.',
@@ -44,7 +44,7 @@ const send: Messages['send'] = {
 
   'email_label': 'İmzalayanın e-postası',
   'email_placeholder': 'ad@ornek.com',
-  'protect_label': '{title} — adresi yazar ve o adrese e-postayla gönderdiğimiz kodu girer; böylece iletilen bir bağlantıyla imza atılamaz. PDF e-postaya eklenmez.',
+  'protect_label': '{title}: adresi yazar ve o adrese e-postayla gönderdiğimiz kodu girer; böylece iletilen bir bağlantıyla imza atılamaz. PDF e-postaya eklenmez.',
   'protect_title': 'Belge açılmadan önce e-posta adresini onaylamasını iste',
   'storage_note': 'PDF, açılabilmesi için saklanır ve bağlantı 30 gün geçerlidir. Kimin, ne zaman imzaladığı ile orijinal ve imzalı kopyanın parmak izleri herkese açık bir sertifika sayfasında yer alır. Aşağıdaki listeden istediğiniz zaman geri çekebilirsiniz.',
 
@@ -117,7 +117,7 @@ const send: Messages['send'] = {
 
   // Signer: read and sign
   'doc_title': 'İmzala: {name}',
-  'doc_intro': 'Sizden bu belgeyi imzalamanız istendi. Okuyun, ardından imzanızı aşağıya ekleyin — imzanız {link} eklenecek.',
+  'doc_intro': 'Sizden bu belgeyi imzalamanız istendi. Okuyun, ardından imzanızı aşağıya ekleyin. İmzanız {link} eklenecek.',
   'doc_intro_link': '{page}. sayfada işaretlenen yere',
   'doc_download': 'Kendi PDF görüntüleyicinizde okumak için indirin',
   'doc_aria': 'Belge',
@@ -159,7 +159,7 @@ const send: Messages['send'] = {
   'remind_title': 'İmzalayana bağlantısını yeniden e-postayla gönder (günde en fazla bir kez)',
   'remind_too_soon': 'Bir sonraki hatırlatmayı {time} itibarıyla gönderebilirsiniz',
   'remind_failed': 'Hatırlatma gönderilemedi.',
-  'remind_no_email': 'Hatırlatılacak e-posta adresi yok — bunun yerine bağlantıyı kopyalayın.',
+  'remind_no_email': 'Hatırlatılacak e-posta adresi yok. Bunun yerine bağlantıyı kopyalayın.',
 
   // ── Several signers (2026-12) ──
   'add_signer': '+ Başka bir imzacı ekle',

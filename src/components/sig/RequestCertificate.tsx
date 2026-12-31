@@ -92,7 +92,7 @@ export default function RequestCertificate({
             <Row
               key={i}
               k={t(p.status === 'signed' ? 'verify.row_signed_by' : p.status === 'declined' ? 'verify.row_declined_by' : data.status === 'declined' ? 'verify.row_not_signed_by' : 'verify.row_waiting_for')}
-              v={`${p.email ?? '—'}${p.signed_at ? ` · ${fmt(p.signed_at)}` : ''}`}
+              v={`${p.email ?? '-'}${p.signed_at ? ` · ${fmt(p.signed_at)}` : ''}`}
             />
           ))}
           {data.original_sha256 && <Row k={t('verify.row_sent_hash')} v={data.original_sha256} mono />}

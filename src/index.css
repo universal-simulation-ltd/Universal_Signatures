@@ -29,7 +29,7 @@
   --text-2: #334155;          /* body (slate-700) */
   --text-soft: #475569;       /* secondary (slate-600) */
   --text-muted: #64748b;      /* hints, labels (slate-500) */
-  --text-faint: #94a3b8;      /* placeholders, icons (slate-400) */
+  --text-faint: #64748b;      /* placeholders, icons and quiet notes (slate-500) */
   --border: #e2e8f0;          /* slate-200 */
   --border-strong: #cbd5e1;   /* fields, dashed drop areas (slate-300) */
   --border-soft: #f1f5f9;     /* dividers inside a card (slate-100) */
@@ -99,7 +99,7 @@
   --text-2: #334155;
   --text-soft: #475569;
   --text-muted: #64748b;
-  --text-faint: #94a3b8;
+  --text-faint: #64748b;
   --border: #e2e8f0;
   --border-strong: #cbd5e1;
   --accent: #c2410c;

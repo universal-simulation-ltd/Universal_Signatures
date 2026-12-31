@@ -2,12 +2,12 @@ import type { Messages } from '../en'
 
 const send: Messages['send'] = {
   // ── Sender: send a PDF to someone to sign ──────────────────────────────────
-  'signed_out_intro': 'Envie um PDF a alguém para assinar — a pessoa assina no navegador, sem necessidade de conta, e ambos recebem um certificado. Para enviar é preciso um {id} gratuito, para que o signatário saiba de quem vem.',
+  'signed_out_intro': 'Envie um PDF a alguém para assinar. A pessoa assina no navegador, sem necessidade de conta, e ambos recebem um certificado. Para enviar é preciso um {id} gratuito, para que o signatário saiba de quem vem.',
   'signed_out_cta': 'Criar / iniciar sessão com o Universal ID →',
-  'unverified': 'Confirme primeiro o seu endereço de email — os documentos só são enviados a partir de endereços confirmados. Use a ligação do email que enviámos quando se registou, ou {link} para o enviar novamente.',
+  'unverified': 'Confirme primeiro o seu endereço de email. Os documentos só são enviados a partir de endereços confirmados. Use a ligação do email que enviámos quando se registou, ou {link} para o enviar novamente.',
   'unverified_link': 'abra o seu Universal ID',
 
-  'err_copy': 'Não foi possível copiar — selecione a ligação e copie-a manualmente.',
+  'err_copy': 'Não foi possível copiar. Selecione a ligação e copie-a manualmente.',
   'err_no_email': 'Introduza o endereço de email do signatário.',
   'err_storage_full': 'Não foi possível guardar o documento neste momento. Tente novamente mais tarde.',
   'err_create': 'Não foi possível criar o pedido. Tente novamente.',
@@ -44,7 +44,7 @@ const send: Messages['send'] = {
 
   'email_label': 'Email do signatário',
   'email_placeholder': 'nome@exemplo.com',
-  'protect_label': '{title} — escreve o endereço e introduz um código que lhe enviamos por email, para que uma ligação reencaminhada não possa ser usada para assinar. O PDF não é anexado ao email.',
+  'protect_label': '{title}: escreve o endereço e introduz um código que lhe enviamos por email, para que uma ligação reencaminhada não possa ser usada para assinar. O PDF não é anexado ao email.',
   'protect_title': 'Pedir ao signatário que confirme o endereço de email antes de abrir',
   'storage_note': 'O PDF é guardado para que o signatário o possa abrir, e a ligação funciona durante 30 dias. Quem assinou, quando, e as impressões digitais do original e da cópia assinada ficam numa página de certificado pública. Pode retirá-lo da lista abaixo a qualquer momento.',
 
@@ -117,7 +117,7 @@ const send: Messages['send'] = {
 
   // ── Signer: read and sign ──────────────────────────────────────────────────
   'doc_title': 'Assinar {name}',
-  'doc_intro': 'Foi-lhe pedido que assine este documento. Leia-o e depois adicione a sua assinatura abaixo — fica na {link}.',
+  'doc_intro': 'Foi-lhe pedido que assine este documento. Leia-o e depois adicione a sua assinatura abaixo. Fica na {link}.',
   'doc_intro_link': 'página {page}, onde está assinalado',
   'doc_download': 'Transferir para ler no seu próprio leitor de PDF',
   'doc_aria': 'O documento',
@@ -159,7 +159,7 @@ const send: Messages['send'] = {
   'remind_title': 'Voltar a enviar a ligação ao signatário por e-mail (no máximo uma vez por dia)',
   'remind_too_soon': 'Pode enviar outro lembrete a partir de {time}',
   'remind_failed': 'Não foi possível enviar o lembrete.',
-  'remind_no_email': 'Não há endereço de e-mail para lembrar — copie a ligação.',
+  'remind_no_email': 'Não há endereço de e-mail para lembrar. Copie a ligação.',
 
   // ── Several signers (2026-12) ──
   'add_signer': '+ Adicionar outro signatário',

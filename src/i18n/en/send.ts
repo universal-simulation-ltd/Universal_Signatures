@@ -2,12 +2,12 @@
 // English is the source of truth: add a key here first, then to every other language.
 export default {
   // ── Sender: send a PDF to someone to sign ──────────────────────────────────
-  'signed_out_intro': 'Send a PDF to someone to sign — they sign in their browser, no account needed, and you both get a certificate. Sending needs a free {id}, so the signer knows who it’s from.', // {id} = "Universal ID" in bold (brand, not translated)
+  'signed_out_intro': 'Send a PDF to someone to sign. They sign in their browser, no account needed, and you both get a certificate. Sending needs a free {id}, so the signer knows who it’s from.', // {id} = "Universal ID" in bold (brand, not translated)
   'signed_out_cta': 'Create / sign in with Universal ID →',
-  'unverified': 'Confirm your email address first — documents are only sent from addresses that have been confirmed. Use the link in the email we sent when you signed up, or {link} to send it again.', // {link} = send.unverified_link
+  'unverified': 'Confirm your email address first. Documents are only sent from addresses that have been confirmed. Use the link in the email we sent when you signed up, or {link} to send it again.', // {link} = send.unverified_link
   'unverified_link': 'open your Universal ID',
 
-  'err_copy': 'Couldn’t copy — select the link and copy it yourself.',
+  'err_copy': 'Couldn’t copy. Select the link and copy it yourself.',
   'err_no_email': 'Enter the signer’s email address.',
   'err_storage_full': 'Couldn’t store the document right now. Please try again later.',
   'err_create': 'Couldn’t create the request. Please try again.',
@@ -44,7 +44,7 @@ export default {
 
   'email_label': 'Signer’s email',
   'email_placeholder': 'name@example.com',
-  'protect_label': '{title} — they type the address and enter a code we email to it, so a forwarded link can’t be used to sign. The PDF isn’t attached to the email.', // {title} = send.protect_title, in bold
+  'protect_label': '{title}: they type the address and enter a code we email to it, so a forwarded link can’t be used to sign. The PDF isn’t attached to the email.', // {title} = send.protect_title, in bold
   'protect_title': 'Ask them to confirm their email address before it opens',
   'storage_note': 'The PDF is stored so they can open it, and the link works for 30 days. Who signed, when, and fingerprints of the original and the signed copy go on a public certificate page. You can withdraw it from the list below at any time.',
 
@@ -117,7 +117,7 @@ export default {
 
   // ── Signer: read and sign ──────────────────────────────────────────────────
   'doc_title': 'Sign {name}', // {name} = the document's file name
-  'doc_intro': 'You’ve been asked to sign this document. Read it, then add your signature below — it goes on {link}.', // {link} = send.doc_intro_link, a button that scrolls to the spot
+  'doc_intro': 'You’ve been asked to sign this document. Read it, then add your signature below. It goes on {link}.', // {link} = send.doc_intro_link, a button that scrolls to the spot
   'doc_intro_link': 'page {page}, where it’s marked',
   'doc_download': 'Download it to read in your own PDF viewer',
   'doc_aria': 'The document',
@@ -159,7 +159,7 @@ export default {
   'remind_title': 'Email the signer their link again (at most once a day)',
   'remind_too_soon': 'You can send another reminder from {time}',
   'remind_failed': 'Couldn’t send the reminder.',
-  'remind_no_email': 'There’s no email address to remind — copy the link instead.',
+  'remind_no_email': 'There’s no email address to remind. Copy the link instead.',
 
   // ── Several signers (2026-12) ──
   'add_signer': '+ Add another signer',
