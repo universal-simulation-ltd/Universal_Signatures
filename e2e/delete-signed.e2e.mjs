@@ -17,6 +17,9 @@
 //      never the database's.
 //   5. The sender of a personal request (no company) sees Delete on their own.
 //   6. Withdraw on an unfinished request works as before.
+//   7. If the delete removes no row and the request cannot be read back, its
+//      original upload is left alone and the person is told it could not be done.
+//   8. Enter in the warning means Keep.
 
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -83,7 +86,7 @@ function request(id, status, over = {}) {
 }
 /** A fresh pretend platform: `role` null means a person with no company. */
 function reset(role, requests) {
-  db = { role, requests, deletes: [], storageRemoves: [], refunds: [], refuseDelete: false }
+  db = { role, requests, deletes: [], storageRemoves: [], refunds: [], refuseDelete: false, deleteNothing: false, failRead: false }
 }
 const uploadPath = (uploadId) => `${ORG}/pdf_sign/${uploadId}-doc.pdf`
 
@@ -125,10 +128,11 @@ async function backend(route) {
       // of its company, or the sender of a personal one.
       const allowed = row && (row.org_id ? db.role === 'owner' || db.role === 'admin' : row.created_by_id === user.id)
       if (signed && !guarded && (db.refuseDelete || !allowed)) return reply({ code: '42501', details: null, hint: null, message: DB_SENTENCE }, 403)
-      if (!row || (signed && guarded)) return reply([])
+      if (!row || (signed && guarded) || db.deleteNothing) return reply([])
       db.requests = db.requests.filter((r) => r.id !== id)
       return reply([{ id }])
     }
+    if (id && db.failRead) return reply({ code: 'XX000', details: null, hint: null, message: 'the read failed' }, 500)
     return reply(one(id ? db.requests.filter((r) => r.id === id) : db.requests))
   }
   if (path === '/rest/v1/hosted_uploads') return reply(one([{ storage_path: uploadPath(eq('id')) }]))
@@ -199,6 +203,11 @@ try {
   await del.click()
   await admin.keyboard.press('Escape')
   check('Escape means Keep', (await dialog.count()) === 0 && db.deletes.length === 0)
+  await del.click()
+  await dialog.waitFor()
+  await admin.keyboard.press('Enter')
+  await admin.waitForTimeout(500)
+  check('Enter means Keep', (await dialog.count()) === 0 && db.deletes.length === 0 && db.requests.length === 2)
   await del.click()
   await dialog.getByRole('button', { name: 'Delete' }).click()
   await rowOf(list, 'signed.pdf').waitFor({ state: 'detached', timeout: 10000 })
@@ -271,6 +280,29 @@ try {
   check('the database’s sentence is not', !page42501.includes('kept with its certificate') && !page42501.includes('delete it early'))
   check('the warning is put away and the request stays', (await demoted.getByTestId('delete-signed-dialog').count()) === 0 && db.requests.length === 1 && db.storageRemoves.length === 0 && db.refunds.length === 0)
   await shot(list, 'refused-42501')
+
+  console.log('No row went, and it cannot be read back')
+  reset('admin', [request('signed', 'completed'), request('waiting', 'pending')])
+  db.deleteNothing = true
+  db.failRead = true
+  const unsure = await newPage()
+  list = await openList(unsure)
+  await rowOf(list, 'waiting.pdf').getByRole('button', { name: 'Withdraw' }).click()
+  await rowOf(list, 'waiting.pdf').getByRole('button', { name: 'Withdraw' }).click()
+  await rowOf(list, 'waiting.pdf').getByTestId('revoke-refused').waitFor({ timeout: 10000 })
+  check('Withdraw says it could not', (await rowOf(list, 'waiting.pdf').getByTestId('revoke-refused').innerText()) === 'Couldn’t withdraw it.')
+  check('and nothing of its files is touched', db.deletes.length === 1 && db.storageRemoves.length === 0 && db.refunds.length === 0 && db.requests.length === 2, JSON.stringify([db.storageRemoves, db.refunds]))
+  await rowOf(list, 'signed.pdf').getByTestId('delete-signed').click()
+  await unsure.getByTestId('delete-signed-dialog').getByRole('button', { name: 'Delete' }).click()
+  await rowOf(list, 'signed.pdf').getByTestId('revoke-refused').waitFor({ timeout: 10000 })
+  check('Delete says it could not', (await rowOf(list, 'signed.pdf').getByTestId('revoke-refused').innerText()) === 'Couldn’t delete it.')
+  check('and nothing of its files is touched either', db.deletes.length === 2 && db.storageRemoves.length === 0 && db.refunds.length === 0 && db.requests.length === 2)
+  // The row is still there and readable, and still nothing went.
+  db.failRead = false
+  await rowOf(list, 'waiting.pdf').getByRole('button', { name: 'Withdraw' }).click()
+  await rowOf(list, 'waiting.pdf').getByRole('button', { name: 'Withdraw' }).click()
+  await unsure.waitForTimeout(800)
+  check('a row that is still there keeps its files', db.deletes.length === 3 && db.storageRemoves.length === 0 && db.refunds.length === 0 && (await rowOf(list, 'waiting.pdf').getByTestId('revoke-refused').innerText()) === 'Couldn’t withdraw it.')
 
   console.log('A personal request (no company)')
   reset(null, [

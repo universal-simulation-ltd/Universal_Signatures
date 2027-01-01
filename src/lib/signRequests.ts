@@ -286,7 +286,8 @@ function refused(error: { code?: string; message?: string } | null, status?: num
 
 /**
  * Withdraw or delete a request: the row goes first (so a signer is never shown
- * a missing file), then the original upload and its ledger row, best effort.
+ * a missing file), then the original upload and its ledger row, best effort,
+ * and only once the delete has answered with the row it removed.
  *
  * Signed copies are the platform's to remove: deleting the row queues them
  * there and they go overnight. A browser cannot delete them, so this never
@@ -309,12 +310,17 @@ export async function revokeSignatureRequest(
     console.warn('[send for signing] delete refused or failed', error.code ?? status)
     return { ok: false, code: refused(error, status) ? 'forbidden' : 'failed' }
   }
-  if (!opts.signed && (data ?? []).length === 0) {
-    // Nothing went: either it was already gone, or it has been signed since.
-    const { data: row } = await supabase.from('pdf_sign_requests').select('status').eq('id', req.id).maybeSingle()
+  if ((data ?? []).length === 0) {
+    // No row went, so nothing of its files is touched from here: the original
+    // upload is removed only when this delete is known to have taken the row.
+    // Read what is there now, to say why.
+    const { data: row, error: readError } = await supabase.from('pdf_sign_requests').select('status').eq('id', req.id).maybeSingle()
+    if (readError) return { ok: false, code: 'failed' }
     const now = (row as { status?: string } | null)?.status
-    if (now === 'completed' || now === 'signed') return { ok: false, code: 'now_signed' }
-    if (row) return { ok: false, code: 'failed' }
+    if (!opts.signed && (now === 'completed' || now === 'signed')) return { ok: false, code: 'now_signed' }
+    // Still there and not deleted: say so. Already gone (somebody else
+    // deleted it): nothing left to do, and its files were theirs to tidy.
+    return row ? { ok: false, code: 'failed' } : { ok: true }
   }
   try {
     if (req.upload_id) {
