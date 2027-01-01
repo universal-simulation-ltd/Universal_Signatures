@@ -74,6 +74,14 @@ const send: Messages['send'] = {
   'withdrawing': 'Wird zurückgezogen…',
   'withdraw': 'Zurückziehen',
   'keep_it': 'Behalten',
+  'delete_signed': 'Löschen',
+  'delete_signed_title': 'Dieses unterschriebene Dokument löschen?',
+  'delete_signed_body': 'Es ist vollständig unterschrieben. Beim Löschen werden die unterschriebenen Kopien und der Unterschriftsnachweis entfernt, und der Zertifikatslink funktioniert nicht mehr. Die Dateien werden über Nacht entfernt. Das lässt sich nicht rückgängig machen.',
+  'delete_signed_keep': 'Behalten',
+  'deleting': 'Wird gelöscht…',
+  'err_delete': 'Löschen fehlgeschlagen.',
+  'err_delete_forbidden': 'Nur Inhaber oder Admins des Unternehmens können ein unterschriebenes Dokument löschen.',
+  'now_signed': 'Es wurde inzwischen unterschrieben und deshalb nicht zurückgezogen.',
   'certificate': 'Zertifikat',
 
   // ── Signer: opening the link ───────────────────────────────────────────────

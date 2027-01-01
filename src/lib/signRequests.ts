@@ -267,25 +267,62 @@ export async function sentParties(supabase: Supabase, requestIds: string[]): Pro
   return error ? null : ((data ?? []) as SentParty[])
 }
 
-/** Revoke: end every link, then tidy away the stored copies (best effort —
- *  the request row goes first, so a signer is never shown a missing file). */
+export interface RevokeResult {
+  ok: boolean
+  /** 'forbidden': the platform refused (a fully signed request, and the caller
+   *  is not an owner or admin of its company, nor the sender of a personal
+   *  one) · 'now_signed': it was signed after the list was read, so a plain
+   *  Withdraw left it alone · 'failed': anything else. Never the database's
+   *  own sentence: the caller shows a translated one. */
+  code?: 'forbidden' | 'now_signed' | 'failed'
+}
+
+// The platform answers a refused delete with Postgres 42501 and an English
+// sentence. Matched every way it can arrive, so a changed client still reads it.
+function refused(error: { code?: string; message?: string } | null, status?: number): boolean {
+  if (!error) return false
+  return error.code === '42501' || status === 403 || /fully signed|owner or admin|permission denied/i.test(error.message ?? '')
+}
+
+/**
+ * Withdraw or delete a request: the row goes first (so a signer is never shown
+ * a missing file), then the original upload and its ledger row, best effort.
+ *
+ * Signed copies are the platform's to remove: deleting the row queues them
+ * there and they go overnight. A browser cannot delete them, so this never
+ * tries.
+ *
+ * A fully signed request is deleted only with `signed: true`, which the screen
+ * passes after its warning. Without it the delete leaves a signed row alone,
+ * in the same statement, so a request signed a moment ago is never withdrawn
+ * by a list that still shows it waiting.
+ */
 export async function revokeSignatureRequest(
   supabase: Supabase,
   req: { id: string; upload_id: string | null },
-): Promise<{ ok: boolean; error?: string }> {
-  const { data: row } = await supabase.from('pdf_sign_requests').select('latest_storage_path').eq('id', req.id).maybeSingle()
-  const signedPath = (row as { latest_storage_path?: string | null } | null)?.latest_storage_path ?? null
-  const { error } = await supabase.from('pdf_sign_requests').delete().eq('id', req.id)
-  if (error) return { ok: false, error: error.message }
+  opts: { signed?: boolean } = {},
+): Promise<RevokeResult> {
+  let query = supabase.from('pdf_sign_requests').delete().eq('id', req.id)
+  if (!opts.signed) query = query.not('status', 'in', '(completed,signed)')
+  const { data, error, status } = await query.select('id')
+  if (error) {
+    console.warn('[send for signing] delete refused or failed', error.code ?? status)
+    return { ok: false, code: refused(error, status) ? 'forbidden' : 'failed' }
+  }
+  if (!opts.signed && (data ?? []).length === 0) {
+    // Nothing went: either it was already gone, or it has been signed since.
+    const { data: row } = await supabase.from('pdf_sign_requests').select('status').eq('id', req.id).maybeSingle()
+    const now = (row as { status?: string } | null)?.status
+    if (now === 'completed' || now === 'signed') return { ok: false, code: 'now_signed' }
+    if (row) return { ok: false, code: 'failed' }
+  }
   try {
-    const paths: string[] = signedPath ? [signedPath] : []
     if (req.upload_id) {
       const { data: up } = await supabase.from('hosted_uploads').select('storage_path').eq('id', req.upload_id).maybeSingle()
       const p = (up as { storage_path?: string } | null)?.storage_path
-      if (p) paths.push(p)
+      if (p) await supabase.storage.from(HOSTED_BUCKET).remove([p])
+      await refundHostedUpload(supabase, req.upload_id)
     }
-    if (paths.length) await supabase.storage.from(HOSTED_BUCKET).remove(paths)
-    if (req.upload_id) await refundHostedUpload(supabase, req.upload_id)
   } catch {
     // A leftover file is a tidy-up miss, not a failed revoke.
   }

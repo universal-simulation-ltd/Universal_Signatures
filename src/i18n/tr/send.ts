@@ -73,6 +73,14 @@ const send: Messages['send'] = {
   'withdrawing': 'Geri çekiliyor…',
   'withdraw': 'Geri çek',
   'keep_it': 'Kalsın',
+  'delete_signed': 'Sil',
+  'delete_signed_title': 'Bu imzalı belge silinsin mi?',
+  'delete_signed_body': 'Belge tamamen imzalandı. Silmek, imzalı kopyaları ve imza kaydını kaldırır; sertifika bağlantısı da çalışmaz olur. Dosyalar gece boyunca kaldırılır. Bu işlem geri alınamaz.',
+  'delete_signed_keep': 'Kalsın',
+  'deleting': 'Siliniyor…',
+  'err_delete': 'Silinemedi.',
+  'err_delete_forbidden': 'İmzalı bir belgeyi yalnızca şirketin sahibi veya yöneticisi silebilir.',
+  'now_signed': 'Bu arada imzalandığı için geri çekilmedi.',
   'certificate': 'Sertifika',
 
   // Signer: opening the link

@@ -72,6 +72,14 @@ const send: Messages['send'] = {
   'withdrawing': 'Cancelando…',
   'withdraw': 'Cancelar envio',
   'keep_it': 'Manter',
+  'delete_signed': 'Excluir',
+  'delete_signed_title': 'Excluir este documento assinado?',
+  'delete_signed_body': 'Ele está totalmente assinado. Excluí-lo remove as cópias assinadas e o registro de assinatura, e o link do certificado deixará de funcionar. Os arquivos são removidos durante a noite. Isso não pode ser desfeito.',
+  'delete_signed_keep': 'Manter',
+  'deleting': 'Excluindo…',
+  'err_delete': 'Não foi possível excluir.',
+  'err_delete_forbidden': 'Somente um proprietário ou administrador da empresa pode excluir um documento assinado.',
+  'now_signed': 'Ele foi assinado nesse meio-tempo, então o envio não foi cancelado.',
   'certificate': 'Certificado',
 
   // ── Signer: opening the link ───────────────────────────────────────────────

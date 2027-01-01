@@ -153,11 +153,15 @@ them to open it. This is the only flow in the app that uploads a document.
   that gap — the document then only opens for someone who can read a code sent
   to that address, and the PDF is not attached to the email.
 - **Withdrawing** a request that hasn't been signed deletes the stored copy.
-- **A signed request is kept for 7 years after it is signed, then deleted** —
+- **A signed request is kept for 7 years after it is signed, then deleted**:
   the stored PDF and every signed copy, both email addresses, the signer's IP
   address, country and browser, the provenance log and the certificate page
   (the platform's `pdf-sign-retention` job, migration 0262). The certificate
   page and the signing screen show the date. Download a copy to keep it longer.
+- **Deleting a signed request sooner** is for an owner or admin of the company
+  only (for a request with no company, the person who sent it), after a
+  warning. The signing record goes at once, the certificate link stops working,
+  and the signed copies are removed overnight.
 
 The **verification badge** you can put on a website looks its certificate up
 from the browser of whoever views that page, the same way the certificate page

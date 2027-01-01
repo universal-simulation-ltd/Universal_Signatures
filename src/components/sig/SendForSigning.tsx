@@ -1,5 +1,6 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
-import { RadioGroup, SignInDialog, useOrg, useSignRequests, useUniversal, useUser, type SignRequest } from '@unisim/sdk'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { RadioGroup, SignInDialog, useOrg, useOrgRole, useSignRequests, useUniversal, useUser, type SignRequest } from '@unisim/sdk'
 import ErrorBoundary from '../ErrorBoundary'
 import type { Anchor, PlacePoint } from '../../lib/pdf'
 import {
@@ -14,7 +15,7 @@ import {
   type SignField,
 } from '../../lib/signRequests'
 import { intlLocale, useT, type MessageKey } from '../../i18n'
-import { btnDangerSm, btnPrimary, btnQuietSm, btnSecondarySm, Key, SendIcon } from '../ui'
+import { btnDanger, btnDangerSm, btnPrimary, btnQuiet, btnQuietSm, btnSecondarySm, Key, SendIcon } from '../ui'
 
 const PositionPicker = lazy(() => import('./PositionPicker'))
 const loadPdf = () => import('../../lib/pdf')
@@ -469,10 +470,6 @@ export default function SendForSigning({ file, pages }: { file: File | null; pag
             if (token) await copy(signerLink(token), party?.party_token ?? r.id)
             else setError(t('send.err_link_not_found'))
           }}
-          onRevoke={async (r) => {
-            const res = await revokeSignatureRequest(supabase, r)
-            if (!res.ok) setError(res.error ?? t('send.err_withdraw'))
-          }}
         />
       </ErrorBoundary>
     </div>
@@ -480,12 +477,11 @@ export default function SendForSigning({ file, pages }: { file: File | null; pag
 }
 
 function SentList({
-  version, copied, onCopy, onRevoke,
+  version, copied, onCopy,
 }: {
   version: number
   copied: string | null
   onCopy: (r: SignRequest, party?: SentParty) => Promise<void>
-  onRevoke: (r: SignRequest) => Promise<void>
 }) {
   // The company's requests plus any personal ones, newest first — including
   // any sent from Universal PDF, which uses the same requests.
@@ -496,7 +492,37 @@ function SentList({
   const [working, setWorking] = useState<string | null>(null)
   // Per request: what the last Remind said (kept until the list is left).
   const [reminders, setReminders] = useState<Record<string, { busy?: boolean; text?: string; ok?: boolean }>>({})
-  const { supabase } = useUniversal()
+  const { supabase, session, activeOrgId } = useUniversal()
+  const { role } = useOrgRole()
+  const userId = session?.user?.id ?? null
+  // A fully signed request is kept with its certificate. Only an owner or
+  // admin of its company, or the sender of a personal one, may delete it
+  // early; the platform refuses anybody else. A role not known yet (loading,
+  // or the read failed) shows no Delete.
+  const mayDeleteSigned = (r: SignRequest) =>
+    r.org_id ? r.org_id === activeOrgId && (role === 'owner' || role === 'admin') : !!userId && r.created_by_id === userId
+  // The signed request whose "Delete this signed document?" is open.
+  const [deleting, setDeleting] = useState<SignRequest | null>(null)
+  // Per request: why the last Withdraw or Delete did not happen.
+  const [refusals, setRefusals] = useState<Record<string, string>>({})
+  async function revoke(r: SignRequest, signed: boolean) {
+    setWorking(r.id)
+    setRefusals((m) => ({ ...m, [r.id]: '' }))
+    const res = await revokeSignatureRequest(supabase, r, { signed })
+    if (!res.ok) {
+      // Always our own words, never the database's sentence.
+      const text = res.code === 'forbidden'
+        ? t('send.err_delete_forbidden')
+        : res.code === 'now_signed'
+          ? (mayDeleteSigned(r) ? t('send.now_signed') : t('send.err_delete_forbidden'))
+          : t(signed ? 'send.err_delete' : 'send.err_withdraw')
+      setRefusals((m) => ({ ...m, [r.id]: text }))
+    }
+    refresh()
+    setWorking(null)
+    setConfirming(null)
+    setDeleting(null)
+  }
   // Who has signed, for the requests with more than one signer.
   const [parties, setParties] = useState<SentParty[]>([])
   useEffect(() => {
@@ -582,7 +608,7 @@ function SentList({
                     <button
                       type="button"
                       disabled={working === r.id}
-                      onClick={async () => { setWorking(r.id); await onRevoke(r); refresh(); setWorking(null); setConfirming(null) }}
+                      onClick={() => void revoke(r, false)}
                       className={btnDangerSm}
                     >
                       {working === r.id ? t('send.withdrawing') : t('send.withdraw')}
@@ -614,16 +640,27 @@ function SentList({
                         {reminders[r.id]?.busy ? t('send.reminding') : t('send.remind')}
                       </button>
                     )}
-                    {/* A signed request is the proof behind its certificate, so it
-                        stays: deleting it would make the certificate page say
-                        "no record found". Only one still waiting, or
-                        declined, can go. */}
+                    {/* A signed request is the proof behind its certificate: once
+                        it is deleted the certificate page says "no record
+                        found". So one still waiting, or declined, is withdrawn
+                        by anybody who could send it, and a signed one is
+                        deleted only by an owner or admin of the company (or
+                        the sender of a personal one), knowingly, after the
+                        warning below. */}
                     {!done && (
                       <button type="button" onClick={() => setConfirming(r.id)} className="text-muted hover:text-bad">
                         {t('send.withdraw')}
                       </button>
                     )}
+                    {done && mayDeleteSigned(r) && (
+                      <button type="button" onClick={() => setDeleting(r)} data-testid="delete-signed" className="text-muted hover:text-bad">
+                        {t('send.delete_signed')}
+                      </button>
+                    )}
                   </div>
+                )}
+                {refusals[r.id] && (
+                  <p role="alert" data-testid="revoke-refused" className="mt-1 text-[11px] text-bad">{refusals[r.id]}</p>
                 )}
                 {reminders[r.id]?.text && (
                   <p role="status" className={`mt-1 text-[11px] ${reminders[r.id]?.ok ? 'text-good' : 'text-warn-strong'}`}>
@@ -635,6 +672,52 @@ function SentList({
           })}
         </ul>
       )}
+      {deleting && (
+        <DeleteSignedDialog
+          busy={working === deleting.id}
+          onDelete={() => void revoke(deleting, true)}
+          onKeep={() => setDeleting(null)}
+        />
+      )}
     </div>
+  )
+}
+
+// "Delete this signed document?" Built from the app's own dialog classes (see
+// `.uni-modal-*` in index.css). Keep is the safe answer: it has the focus, and
+// Escape or a click outside means Keep.
+function DeleteSignedDialog({ busy, onDelete, onKeep }: { busy: boolean; onDelete: () => void; onKeep: () => void }) {
+  const t = useT()
+  const keep = useRef<HTMLButtonElement>(null)
+  useEffect(() => { keep.current?.focus() }, [])
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !busy) onKeep() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onKeep, busy])
+  return createPortal(
+    <div
+      className="uni-modal-overlay"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="delete-signed-title"
+      aria-describedby="delete-signed-body"
+      data-testid="delete-signed-dialog"
+      onMouseDown={(e) => { if (e.target === e.currentTarget && !busy) onKeep() }}
+    >
+      <div className="uni-modal-panel w-full max-w-md rounded-xl bg-surface shadow-2xl">
+        <div className="uni-modal-body px-5 py-4">
+          <h2 id="delete-signed-title" className="text-sm font-bold text-ink">{t('send.delete_signed_title')}</h2>
+          <p id="delete-signed-body" className="mt-2 text-sm text-ink-2">{t('send.delete_signed_body')}</p>
+        </div>
+        <div className="flex shrink-0 justify-end gap-2 border-t border-line-soft px-5 py-3">
+          <button ref={keep} type="button" onClick={onKeep} disabled={busy} className={btnQuiet}>{t('send.delete_signed_keep')}</button>
+          <button type="button" onClick={onDelete} disabled={busy} className={btnDanger}>
+            {busy ? t('send.deleting') : t('send.delete_signed')}
+          </button>
+        </div>
+      </div>
+    </div>,
+    document.body,
   )
 }

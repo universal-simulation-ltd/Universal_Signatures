@@ -73,6 +73,14 @@ export default {
   'withdrawing': 'Withdrawing…',
   'withdraw': 'Withdraw', // cancel a request that hasn't been signed yet
   'keep_it': 'Keep it',
+  'delete_signed': 'Delete', // a fully signed request; only an owner or admin of the company, or the sender of a personal one, sees it
+  'delete_signed_title': 'Delete this signed document?',
+  'delete_signed_body': 'It is fully signed. Deleting it removes the signed copies and the signing record, and its certificate link will stop working. The files are removed overnight. This cannot be undone.',
+  'delete_signed_keep': 'Keep',
+  'deleting': 'Deleting…',
+  'err_delete': 'Couldn’t delete it.',
+  'err_delete_forbidden': 'Only an owner or admin of the company can delete a signed document.',
+  'now_signed': 'It has been signed since, so it was not withdrawn.',
   'certificate': 'Certificate',
 
   // ── Signer: opening the link ───────────────────────────────────────────────

@@ -74,6 +74,14 @@ const send: Messages['send'] = {
   'withdrawing': 'Retirando…',
   'withdraw': 'Retirar',
   'keep_it': 'Mantenerlo',
+  'delete_signed': 'Eliminar',
+  'delete_signed_title': '¿Eliminar este documento firmado?',
+  'delete_signed_body': 'Está firmado por completo. Al eliminarlo se borran las copias firmadas y el registro de firma, y el enlace de su certificado dejará de funcionar. Los archivos se eliminan durante la noche. Esto no se puede deshacer.',
+  'delete_signed_keep': 'Conservar',
+  'deleting': 'Eliminando…',
+  'err_delete': 'No se ha podido eliminar.',
+  'err_delete_forbidden': 'Solo un propietario o administrador de la empresa puede eliminar un documento firmado.',
+  'now_signed': 'Se ha firmado entretanto, así que no se ha retirado.',
   'certificate': 'Certificado',
 
   // ── Signer: opening the link ───────────────────────────────────────────────
