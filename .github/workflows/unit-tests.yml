@@ -1,6 +1,6 @@
 # The Node unit tests (`npm run test:attest`, scripts/phoneAttest.test.mjs,
 # `npm run test:theme`, scripts/theme.test.mjs, and `npm run
-# test:formal-address`, scripts/formalAddress.test.mjs), on
+# test:informal-address`, scripts/informalAddress.test.mjs), on
 # every push and pull request. No server, no browser; the browser specs are
 # e2e.yml. Node 24 strips the TypeScript types the test imports.
 #
@@ -43,5 +43,5 @@ jobs:
 
       - run: npm run test:theme
 
-      # German and Spanish: Sie and usted everywhere, never du or tú.
-      - run: npm run test:formal-address
+      # German and Spanish: du and tú in the app, Sie and usted to signers.
+      - run: npm run test:informal-address
