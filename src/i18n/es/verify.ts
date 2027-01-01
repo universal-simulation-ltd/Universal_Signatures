@@ -28,7 +28,7 @@ const verify: Messages['verify'] = {
   'row_sent_hash': 'Documento tal como se envió (SHA-256)',
   'row_signature_hash': 'Hash de la firma (SHA-256)',
   'row_kept_until': 'Se conserva hasta',
-  'kept_until_note': 'La copia firmada y este registro se conservan hasta esta fecha y después se eliminan. Descargue una copia para conservarla más tiempo.',
+  'kept_until_note': 'La copia firmada y este registro se conservan hasta esta fecha y después se eliminan. Descargue una copia para conservarla más tiempo. Un propietario o administrador de la empresa que envió la solicitud (sin empresa, quien la envió) puede eliminarlos antes.',
 
   'hash_note_both': 'El primer hash es la huella del documento {original}, antes de firmarlo; el segundo, la de la {signed} tal como se generó.',
   'hash_note_original_only': 'El hash de arriba es la huella del documento {original}, antes de añadir la firma.',

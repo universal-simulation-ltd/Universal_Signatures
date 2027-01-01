@@ -28,7 +28,7 @@ export default {
   'row_sent_hash': 'Document as sent (SHA-256)',
   'row_signature_hash': 'Signature hash (SHA-256)',
   'row_kept_until': 'Kept until', // value is a date (no time)
-  'kept_until_note': 'The signed copy and this record are kept until this date, then deleted. Download a copy to keep it for longer.',
+  'kept_until_note': 'The signed copy and this record are kept until this date, then deleted. Download a copy to keep it for longer. An owner or admin of the sender’s company (with no company, the person who sent the request) can delete them sooner.',
 
   'hash_note_both': 'The first hash fingerprints the {original} document, before it was signed; the second, the {signed} exactly as it was produced.', // {original} = bold "original", {signed} = bold "signed copy"
   'hash_note_original_only': 'The hash above fingerprints the {original} document, before the signature was added.', // {original} = bold "original"

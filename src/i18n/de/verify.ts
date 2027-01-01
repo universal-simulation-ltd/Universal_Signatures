@@ -28,7 +28,7 @@ const verify: Messages['verify'] = {
   'row_sent_hash': 'Dokument wie gesendet (SHA-256)',
   'row_signature_hash': 'Hash der Unterschrift (SHA-256)',
   'row_kept_until': 'Aufbewahrt bis',
-  'kept_until_note': 'Die unterschriebene Kopie und dieser Nachweis werden bis zu diesem Datum aufbewahrt und dann gelöscht. Laden Sie eine Kopie herunter, um sie länger aufzubewahren.',
+  'kept_until_note': 'Die unterschriebene Kopie und dieser Nachweis werden bis zu diesem Datum aufbewahrt und dann gelöscht. Laden Sie eine Kopie herunter, um sie länger aufzubewahren. Eigentümer oder Administratoren des Unternehmens, das die Anfrage gesendet hat (ohne Unternehmen die Person, die sie gesendet hat), können beides früher löschen.',
 
   'hash_note_both': 'Der erste Hash ist der Fingerabdruck des {original} Dokuments vor dem Unterschreiben, der zweite der {signed}, genau wie sie erstellt wurde.',
   'hash_note_original_only': 'Der Hash oben ist der Fingerabdruck des {original} Dokuments, bevor die Unterschrift hinzugefügt wurde.',
