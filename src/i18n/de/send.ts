@@ -2,17 +2,17 @@ import type { Messages } from '../en'
 
 const send: Messages['send'] = {
   // ── Sender: send a PDF to someone to sign ──────────────────────────────────
-  'signed_out_intro': 'Sende ein PDF an jemanden zum Unterschreiben. Die Person unterschreibt im Browser, ohne Konto, und ihr bekommt beide ein Zertifikat. Zum Senden brauchst du eine kostenlose {id}, damit die unterschreibende Person weiß, von wem es kommt.',
+  'signed_out_intro': 'Senden Sie ein PDF an jemanden zum Unterschreiben. Die Person unterschreibt im Browser, ohne Konto, und Sie bekommen beide ein Zertifikat. Zum Senden brauchen Sie eine kostenlose {id}, damit die unterschreibende Person weiß, von wem es kommt.',
   'signed_out_cta': 'Mit Universal ID registrieren / anmelden →',
-  'unverified': 'Bestätige zuerst deine E-Mail-Adresse. Dokumente werden nur von bestätigten Adressen gesendet. Verwende den Link in der E-Mail, die wir dir bei der Registrierung geschickt haben, oder {link}, um sie erneut zu senden.',
-  'unverified_link': 'öffne deine Universal ID',
+  'unverified': 'Bestätigen Sie zuerst Ihre E-Mail-Adresse. Dokumente werden nur von bestätigten Adressen gesendet. Verwenden Sie den Link in der E-Mail, die wir Ihnen bei der Registrierung geschickt haben, oder {link}, um sie erneut zu senden.',
+  'unverified_link': 'öffnen Sie Ihre Universal ID',
 
-  'err_copy': 'Kopieren fehlgeschlagen. Markiere den Link und kopiere ihn selbst.',
-  'err_no_email': 'Gib die E-Mail-Adresse der unterschreibenden Person ein.',
-  'err_storage_full': 'Das Dokument kann gerade nicht gespeichert werden. Bitte versuche es später erneut.',
-  'err_create': 'Die Anfrage konnte nicht erstellt werden. Bitte versuche es erneut.',
-  'err_rate_limited': 'Du hast dein Sendelimit für heute erreicht.',
-  'err_encrypted': '{name} ist passwortgeschützt. Entferne zuerst das Passwort und versuche es dann erneut.',
+  'err_copy': 'Kopieren fehlgeschlagen. Markieren Sie den Link und kopieren Sie ihn selbst.',
+  'err_no_email': 'Geben Sie die E-Mail-Adresse der unterschreibenden Person ein.',
+  'err_storage_full': 'Das Dokument kann gerade nicht gespeichert werden. Bitte versuchen Sie es später erneut.',
+  'err_create': 'Die Anfrage konnte nicht erstellt werden. Bitte versuchen Sie es erneut.',
+  'err_rate_limited': 'Sie haben Ihr Sendelimit für heute erreicht.',
+  'err_encrypted': '{name} ist passwortgeschützt. Entfernen Sie zuerst das Passwort und versuchen Sie es dann erneut.',
   'err_prepare': 'Dieses PDF konnte nicht zum Unterschreiben vorbereitet werden.',
   'err_link_not_found': 'Dieser Link wurde nicht gefunden.',
   'err_withdraw': 'Zurückziehen fehlgeschlagen.',
@@ -47,23 +47,23 @@ const send: Messages['send'] = {
   'email_placeholder': 'name@example.com',
   'protect_label': '{title}: Die Person gibt die Adresse ein und dann einen Code, den wir an sie senden. So kann ein weitergeleiteter Link nicht zum Unterschreiben verwendet werden. Das PDF wird nicht an die E-Mail angehängt.',
   'protect_title': 'Vor dem Öffnen die E-Mail-Adresse bestätigen lassen',
-  'storage_note': 'Das PDF wird gespeichert, damit die Person es öffnen kann, und der Link ist 30 Tage gültig. Wer unterschrieben hat, wann, und die Fingerabdrücke des Originals und der unterschriebenen Kopie stehen auf einer öffentlichen Zertifikatsseite. Du kannst die Anfrage jederzeit in der Liste unten zurückziehen.',
+  'storage_note': 'Das PDF wird gespeichert, damit die Person es öffnen kann, und der Link ist 30 Tage gültig. Wer unterschrieben hat, wann, und die Fingerabdrücke des Originals und der unterschriebenen Kopie stehen auf einer öffentlichen Zertifikatsseite. Sie können die Anfrage jederzeit in der Liste unten zurückziehen.',
 
   'btn_sending': 'Wird gesendet…',
-  'btn_enter_email': 'E-Mail der unterschreibenden Person eingeben',
+  'btn_enter_email': 'E-Mail-Adresse eingeben',
   'btn_send': 'Zum Unterschreiben senden',
-  'drop_hint': 'Lege das zu unterschreibende PDF im Kreis oben ab.',
+  'drop_hint': 'Legen Sie das zu unterschreibende PDF im Kreis oben ab.',
 
   'result_sent': '✓ An {email} gesendet',
-  'result_draft': 'In deiner E-Mail-App liegt eine Nachricht an {email} zum Senden bereit.',
-  'result_failed': 'Die Anfrage ist bereit, aber die E-Mail an {email} wurde nicht gesendet. {note} Kopiere den Link und sende ihn selbst.',
+  'result_draft': 'In Ihrer E-Mail-App liegt eine Nachricht an {email} zum Senden bereit.',
+  'result_failed': 'Die Anfrage ist bereit, aber die E-Mail an {email} wurde nicht gesendet. {note} Kopieren Sie den Link und senden Sie ihn selbst.',
   'link_aria': 'Link zum Unterschreiben',
   'copied': 'Kopiert ✓',
   'copy_link': 'Link kopieren',
   'cert_page_link': 'Zur Zertifikatsseite',
 
   // ── Sender: the list of requests already sent ──────────────────────────────
-  'list_load_error': 'Deine zum Unterschreiben gesendeten Dokumente konnten nicht geladen werden.',
+  'list_load_error': 'Ihre zum Unterschreiben gesendeten Dokumente konnten nicht geladen werden.',
   'list_title': 'Zum Unterschreiben gesendet',
   'list_loading': 'Wird geladen…',
   'list_empty': 'Noch nichts gesendet.',
@@ -169,7 +169,7 @@ const send: Messages['send'] = {
   'remind_title': 'Dem Unterzeichner den Link erneut mailen (höchstens einmal am Tag)',
   'remind_too_soon': 'Eine weitere Erinnerung ist ab {time} möglich',
   'remind_failed': 'Die Erinnerung konnte nicht gesendet werden.',
-  'remind_no_email': 'Keine E-Mail-Adresse zum Erinnern. Kopiere stattdessen den Link.',
+  'remind_no_email': 'Keine E-Mail-Adresse zum Erinnern. Kopieren Sie stattdessen den Link.',
 
   // ── Several signers (2026-12) ──
   'add_signer': '+ Weitere Person hinzufügen',
@@ -179,7 +179,7 @@ const send: Messages['send'] = {
   'who_label': 'Wer unterschreibt hier',
   'signers_any_order': 'Alle bekommen ihren eigenen Link und können in beliebiger Reihenfolge unterschreiben.',
   'err_same_email': 'Jede Person braucht eine andere E-Mail-Adresse.',
-  'btn_every_place': 'Gib allen eine Stelle zum Unterschreiben',
+  'btn_every_place': 'Allen eine Stelle zuweisen',
   'signed_count': '{done} von {total} unterschrieben',
   'req_moved_on': 'Jemand anderes hat unterschrieben, während dieses Dokument geöffnet war. Dies ist die neueste Fassung: Bitte fügen Sie Ihre Unterschrift erneut ein.',
 

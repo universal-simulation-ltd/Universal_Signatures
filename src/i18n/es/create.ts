@@ -2,16 +2,16 @@ import type { Messages } from '../en'
 
 const create: Messages['create'] = {
   // Signature studio
-  'studio_title': 'Crea tu firma',
-  'studio_folded_hint': 'No hace falta para enviar un documento. Abre esta sección para crear una igualmente.',
-  'page_headline': 'Tu firma, en cualquier PDF',
-  'page_lead': 'Dibuja o escribe tu firma y firma un PDF con ella: gratis, en este navegador y sin cuenta.',
+  'studio_title': 'Cree su firma',
+  'studio_folded_hint': 'No hace falta para enviar un documento. Abra esta sección para crear una igualmente.',
+  'page_headline': 'Su firma, en cualquier PDF',
+  'page_lead': 'Dibuje o escriba su firma y firme un PDF con ella: gratis, en este navegador y sin cuenta.',
   'mode_draw': 'Dibujar',
   'mode_type': 'Escribir',
   'mode_phone': 'Firmar en el móvil',
   'labels_heading': 'Añadir nombre, fecha y hora',
-  'labels_add_name': 'Añadir tu nombre',
-  'labels_name_placeholder': 'Tu nombre',
+  'labels_add_name': 'Añadir su nombre',
+  'labels_name_placeholder': 'Su nombre',
   'labels_add_date': 'Añadir la fecha de hoy {date}',
   'labels_add_time': 'Añadir la hora {time}',
   'labels_align': 'Alinear',
@@ -19,11 +19,11 @@ const create: Messages['create'] = {
   'align_center': 'Centro',
   'align_right': 'Derecha',
   'labels_preview': 'Vista previa',
-  'labels_preview_alt': 'Tu firma con el nombre, la fecha y la hora debajo',
+  'labels_preview_alt': 'Su firma con el nombre, la fecha y la hora debajo',
   'labels_preview_building': 'Generando la vista previa…',
-  'labels_preview_empty': 'Añade tu firma arriba para ver la vista previa.',
-  'labels_note': 'Aparece debajo de tu firma. Al firmar un PDF puedes elegir si incluirlo.',
-  'privacy_subject': 'Tu firma',
+  'labels_preview_empty': 'Añada su firma arriba para ver la vista previa.',
+  'labels_note': 'Aparece debajo de su firma. Al firmar un PDF puede elegir si incluirlo.',
+  'privacy_subject': 'Su firma',
   'privacy_except': 'firmar en el móvil o enviar un documento para que lo firmen',
 
   // Draw pad
@@ -48,9 +48,9 @@ const create: Messages['create'] = {
   'type_preview_empty': 'Aquí aparecerá la firma escrita',
 
   // Main signature (kept on the Universal ID)
-  'main_alt': 'Tu firma principal',
-  'main_title': 'Tu firma principal',
-  'main_saved': 'Guardada en tu Universal ID',
+  'main_alt': 'Su firma principal',
+  'main_title': 'Su firma principal',
+  'main_saved': 'Guardada en su Universal ID',
   'main_in_use': 'En uso ✓',
   'main_use': 'Usarla',
 
@@ -98,12 +98,12 @@ const create: Messages['create'] = {
   'mobile_send': 'Enviar la firma a mi ordenador',
 
   // Initials
-  'initials_title': 'Tus iniciales',
+  'initials_title': 'Sus iniciales',
   'initials_mode_type': 'Escribir',
   'initials_mode_draw': 'Dibujar',
   'initials_placeholder': 'p. ej., JM',
   'initials_preview': 'Vista previa',
-  'initials_pad_aria': 'Panel de iniciales. Dibuja tus iniciales con el ratón, el dedo o un lápiz óptico, o elige Escribir.',
+  'initials_pad_aria': 'Panel de iniciales. Dibuje sus iniciales con el ratón, el dedo o un lápiz óptico, o elija Escribir.',
   'initials_undo': 'Deshacer',
   'initials_clear': 'Borrar',
   'initials_position': 'Posición de las iniciales',

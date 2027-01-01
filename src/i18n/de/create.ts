@@ -2,16 +2,16 @@ import type { Messages } from '../en'
 
 const create: Messages['create'] = {
   // Signature studio (left column, "Create your signature")
-  'studio_title': 'Erstelle deine Unterschrift',
-  'studio_folded_hint': 'Zum Senden eines Dokuments nicht nötig. Öffne diesen Bereich, um trotzdem eine zu erstellen.',
-  'page_headline': 'Deine Unterschrift, auf jedem PDF',
-  'page_lead': 'Zeichne oder tippe deine Unterschrift und unterschreibe damit ein PDF. Kostenlos, in diesem Browser, ohne Konto.',
+  'studio_title': 'Ihre Unterschrift erstellen',
+  'studio_folded_hint': 'Zum Senden eines Dokuments nicht nötig. Öffnen Sie diesen Bereich, um trotzdem eine zu erstellen.',
+  'page_headline': 'Ihre Unterschrift, auf jedem PDF',
+  'page_lead': 'Zeichnen oder tippen Sie Ihre Unterschrift und unterschreiben Sie damit ein PDF. Kostenlos, in diesem Browser, ohne Konto.',
   'mode_draw': 'Zeichnen',
   'mode_type': 'Tippen',
   'mode_phone': 'Auf dem Handy',
   'labels_heading': 'Name, Datum & Uhrzeit hinzufügen',
-  'labels_add_name': 'Deinen Namen hinzufügen',
-  'labels_name_placeholder': 'Dein Name',
+  'labels_add_name': 'Ihren Namen hinzufügen',
+  'labels_name_placeholder': 'Ihr Name',
   'labels_add_date': 'Heutiges Datum hinzufügen {date}',
   'labels_add_time': 'Uhrzeit hinzufügen {time}',
   'labels_align': 'Ausrichten',
@@ -19,13 +19,14 @@ const create: Messages['create'] = {
   'align_center': 'Mitte',
   'align_right': 'Rechts',
   'labels_preview': 'Vorschau',
-  'labels_preview_alt': 'Deine Unterschrift mit Name, Datum und Uhrzeit darunter',
+  'labels_preview_alt': 'Ihre Unterschrift mit Name, Datum und Uhrzeit darunter',
   'labels_preview_building': 'Vorschau wird erstellt…',
-  'labels_preview_empty': 'Füge oben deine Unterschrift hinzu, um die Vorschau zu sehen.',
-  'labels_note': 'Steht unter deiner Unterschrift. Beim Unterschreiben eines PDFs kannst du wählen, ob es mit draufkommt.',
-  // Privacy note: completes the SDK's German sentence, which says du.
-  'privacy_subject': 'Deine Unterschrift',
-  'privacy_except': 'auf deinem Handy unterschreiben oder ein Dokument zum Unterschreiben senden',
+  'labels_preview_empty': 'Fügen Sie oben Ihre Unterschrift hinzu, um die Vorschau zu sehen.',
+  'labels_note': 'Steht unter Ihrer Unterschrift. Beim Unterschreiben eines PDFs können Sie wählen, ob es mit draufkommt.',
+  // Privacy note: completes the SDK's German sentence. ⚠️ The SDK still says du
+  // to the free Universal Apps (its register.ts) until that is changed there.
+  'privacy_subject': 'Ihre Unterschrift',
+  'privacy_except': 'auf Ihrem Handy unterschreiben oder ein Dokument zum Unterschreiben senden',
 
   // Draw pad
   // Seen by the person asked to sign as well as by the user, so the pad addresses nobody.
@@ -49,9 +50,9 @@ const create: Messages['create'] = {
   'type_preview_empty': 'Hier erscheint die Vorschau der getippten Unterschrift',
 
   // Main signature (kept on the Universal ID)
-  'main_alt': 'Deine Hauptunterschrift',
-  'main_title': 'Deine Hauptunterschrift',
-  'main_saved': 'In deiner Universal ID gespeichert',
+  'main_alt': 'Ihre Hauptunterschrift',
+  'main_title': 'Ihre Hauptunterschrift',
+  'main_saved': 'In Ihrer Universal ID gespeichert',
   'main_in_use': 'Wird verwendet ✓',
   'main_use': 'Verwenden',
 
@@ -99,12 +100,12 @@ const create: Messages['create'] = {
   'mobile_send': 'An den Computer senden',
 
   // Initials ("initials on every page, signature on the last")
-  'initials_title': 'Deine Initialen',
+  'initials_title': 'Ihre Initialen',
   'initials_mode_type': 'Tippen',
   'initials_mode_draw': 'Zeichnen',
   'initials_placeholder': 'z. B. JM',
   'initials_preview': 'Vorschau',
-  'initials_pad_aria': 'Feld für Initialen. Zeichne deine Initialen mit Maus, Finger oder Stift, oder wähle „Tippen“.',
+  'initials_pad_aria': 'Feld für Initialen. Zeichnen Sie Ihre Initialen mit Maus, Finger oder Stift, oder wählen Sie „Tippen“.',
   'initials_undo': 'Rückgängig',
   'initials_clear': 'Löschen',
   'initials_position': 'Position der Initialen',

@@ -16,7 +16,7 @@
     "test:file": "node e2e/signature-file.e2e.mjs",
     "test:theme": "node scripts/theme.test.mjs",
     "test:attest": "node --experimental-strip-types --test scripts/phoneAttest.test.mjs",
-    "test:informal-address": "node --test scripts/informalAddress.test.mjs",
+    "test:formal-address": "node --test scripts/formalAddress.test.mjs",
     "test:phone-attest": "node e2e/phone-attest.e2e.mjs"
   },
   "dependencies": {
