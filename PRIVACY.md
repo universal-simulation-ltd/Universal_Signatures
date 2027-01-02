@@ -33,9 +33,11 @@ Even when you make a verifiable record (see below), what is sent is a fingerprin
 of the document, never the document.
 
 **Signatures saved "on this device" really are.** They live in your browser's
-localStorage and no account is involved — see
-[`src/lib/localSignatures.ts`](src/lib/localSignatures.ts). Clearing your
-browser data deletes them.
+localStorage and no account is needed — see
+[`src/lib/localSignatures.ts`](src/lib/localSignatures.ts). If you are signed in
+when you save one, it shows only while that account is signed in; one saved
+signed out shows to everybody who uses the browser. Clearing your browser data
+deletes them.
 
 **"Save to a file" / "Open a file"** is how you take saved signatures to another
 browser or device. The file is made in your browser and downloaded; nothing is

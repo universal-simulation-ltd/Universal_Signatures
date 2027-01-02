@@ -165,7 +165,7 @@ El nombre del archivo es información real. Un nombre como «Carta de dimisión.
 
 ## Guardadas en este dispositivo
 
-Puedes conservar hasta seis firmas en este navegador para reutilizarlas más adelante. Se guardan en el almacenamiento propio de tu navegador en este dispositivo, sin ninguna cuenta. Si borras los datos del navegador para este sitio, se eliminan, y no te acompañan a otros dispositivos ni navegadores.
+Puedes conservar hasta seis firmas en este navegador para reutilizarlas más adelante. Se guardan en el almacenamiento propio de tu navegador en este dispositivo, y no hace falta ninguna cuenta. Una firma guardada con la sesión iniciada solo se ve mientras esa cuenta tiene la sesión iniciada. Una guardada sin iniciar sesión la ven todas las personas que usan este navegador. Si borras los datos del navegador para este sitio, se eliminan, y no te acompañan a otros dispositivos ni navegadores.
 
 ## Guardadas en un archivo
 

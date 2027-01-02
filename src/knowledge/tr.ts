@@ -165,7 +165,7 @@ Dosya adı gerçek bir bilgidir. "İstifa dilekçesi.pdf" gibi bir ad, içerik c
 
 ## Bu cihaza kaydedilenler
 
-Daha sonra yeniden kullanmak için bu tarayıcıda en fazla altı imza saklayabilirsiniz. Bunlar hiçbir hesap gerektirmeden, bu cihazdaki tarayıcınızın kendi depolama alanında tutulur. Bu site için tarayıcı verilerini temizlerseniz silinirler ve başka cihazlara ya da tarayıcılara taşınmazlar.
+Daha sonra yeniden kullanmak için bu tarayıcıda en fazla altı imza saklayabilirsiniz. Bunlar hiçbir hesap gerektirmeden, bu cihazdaki tarayıcınızın kendi depolama alanında tutulur. Oturum açıkken kaydedilen bir imza yalnızca o hesabın oturumu açıkken görünür. Oturum açmadan kaydedilen bir imzayı bu tarayıcıyı kullanan herkes görür. Bu site için tarayıcı verilerini temizlerseniz silinirler ve başka cihazlara ya da tarayıcılara taşınmazlar.
 
 ## Dosyaya kaydedilenler
 

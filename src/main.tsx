@@ -4,6 +4,7 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { UniversalProvider, installBoxStyles, installButtonStyles, installTabStyles } from '@unisim/sdk'
 import type { ProductCode } from '@unisim/sdk'
+import { useDeviceOwner } from './hooks/useDeviceOwner'
 import App from './App'
 import { UsageTracker } from '@unisim/sdk'
 import { I18nRoot } from './i18n'
@@ -52,10 +53,17 @@ installTabStyles()
 // (u-box u-box--orbit / --key / --frame): the sheet goes in once.
 installBoxStyles()
 
+// Whose saved signatures are shown.
+function DeviceOwner() {
+  useDeviceOwner()
+  return null
+}
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <UniversalProvider config={universalConfig}>
       <UsageTracker />
+      <DeviceOwner />
       {/* The app's own strings follow the SDK's language — see src/i18n. */}
       <I18nRoot>
         <App />

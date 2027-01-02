@@ -165,7 +165,7 @@ Il nome del file è un’informazione reale. Un nome come «Lettera di dimission
 
 ## Salvate su questo dispositivo
 
-Puoi conservare fino a sei firme in questo browser per riutilizzarle in seguito. Sono salvate nello spazio di archiviazione del browser su questo dispositivo, senza alcun account. Cancellando i dati del browser per questo sito vengono eliminate, e non ti seguono su altri dispositivi o browser.
+Puoi conservare fino a sei firme in questo browser per riutilizzarle in seguito. Sono salvate nello spazio di archiviazione del browser su questo dispositivo, e non serve alcun account. Una firma salvata dopo l’accesso si vede solo mentre quell’account è connesso. Una salvata senza accesso è visibile a chiunque usi questo browser. Cancellando i dati del browser per questo sito vengono eliminate, e non ti seguono su altri dispositivi o browser.
 
 ## Salvate in un file
 

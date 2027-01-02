@@ -165,7 +165,7 @@ The file name is real information. A name like "Resignation letter.pdf" says som
 
 ## Saved on this device
 
-You can keep up to six signatures in this browser so you can reuse them later. They are stored in your browser's own storage on this device, with no account involved. Clearing your browser's data for this site deletes them, and they do not follow you to other devices or browsers.
+You can keep up to six signatures in this browser so you can reuse them later. They are stored in your browser's own storage on this device, and no account is needed. One saved while signed in shows only while that account is signed in. One saved signed out shows to everyone who uses this browser. Clearing your browser's data for this site deletes them, and they do not follow you to other devices or browsers.
 
 ## Saved to a file
 

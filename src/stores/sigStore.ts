@@ -3,6 +3,7 @@ import { readDefaultView } from '@unisim/sdk'
 import type { StudioMode } from '../lib/types'
 import { DEFAULT_FONT, type SigFont } from '../lib/fonts'
 import type { PhoneAttestation } from '../lib/phoneAttest'
+import { deviceOwner, onDeviceOwner } from '../lib/deviceOwner'
 
 /** Where the name/date/time labels sit relative to the signature box. */
 export type LabelAlign = 'left' | 'center' | 'right'
@@ -31,6 +32,8 @@ interface SigState {
   drawnMeta: DrawnMeta | null
   /** The drawn image that is safe to lose: saved here, or already on a signed PDF. */
   keptUrl: string | null
+  /** The signature in use is this one from an account's saved list. */
+  savedOwn: { url: string; owner: string } | null
   typedDataUrl: string | null   // rasterised typed text
 
   // Optional name/date stamped beneath the signature (the "add name & date"
@@ -101,6 +104,7 @@ export const useSigStore = create<SigState>((set, get) => ({
   drawnDataUrl: null,
   drawnMeta: null,
   keptUrl: null,
+  savedOwn: null,
   typedDataUrl: null,
   includeName: false,
   includeDate: false,
@@ -154,3 +158,15 @@ export const useSigStore = create<SigState>((set, get) => ({
     return get().hasExtras() ? s.composedDataUrl : base
   },
 }))
+
+// Somebody else is here now: the last account's saved signature is not left in
+// use. It is still in their list, so nothing is lost.
+onDeviceOwner(() => {
+  const s = useSigStore.getState()
+  if (!s.savedOwn || s.savedOwn.owner === deviceOwner()) return
+  if (s.baseImage() === s.savedOwn.url) {
+    s.clear()
+    s.setSignerName('')
+  }
+  useSigStore.setState({ savedOwn: null })
+})

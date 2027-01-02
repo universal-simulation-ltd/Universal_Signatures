@@ -165,7 +165,7 @@ O nome do ficheiro é informação real. Um nome como "Carta de demissão.pdf" d
 
 ## Guardadas neste dispositivo
 
-Pode guardar até seis assinaturas neste navegador para as reutilizar mais tarde. Ficam no armazenamento do próprio navegador neste dispositivo, sem qualquer conta. Limpar os dados do navegador para este site apaga-as, e não o acompanham noutros dispositivos ou navegadores.
+Pode guardar até seis assinaturas neste navegador para as reutilizar mais tarde. Ficam no armazenamento do próprio navegador neste dispositivo, e não é precisa qualquer conta. Uma assinatura guardada com a sessão iniciada só aparece enquanto essa conta tem a sessão iniciada. Uma guardada sem sessão iniciada aparece a todas as pessoas que usam este navegador. Limpar os dados do navegador para este site apaga-as, e não o acompanham noutros dispositivos ou navegadores.
 
 ## Guardadas num ficheiro
 

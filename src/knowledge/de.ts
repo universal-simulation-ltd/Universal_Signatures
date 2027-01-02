@@ -165,7 +165,7 @@ Der Dateiname ist eine echte Information. Ein Name wie „Kündigungsschreiben.p
 
 ## Auf diesem Gerät gespeichert
 
-Du kannst bis zu sechs Unterschriften in diesem Browser aufbewahren, um sie später wiederzuverwenden. Sie liegen im Speicher deines Browsers auf diesem Gerät, ohne Konto. Wenn du die Browserdaten für diese Website löschst, werden sie gelöscht, und sie stehen auf anderen Geräten oder in anderen Browsern nicht zur Verfügung.
+Du kannst bis zu sechs Unterschriften in diesem Browser aufbewahren, um sie später wiederzuverwenden. Sie liegen im Speicher deines Browsers auf diesem Gerät, und ein Konto ist nicht nötig. Eine angemeldet gespeicherte Unterschrift ist nur zu sehen, solange dieses Konto angemeldet ist. Eine ohne Anmeldung gespeicherte sehen alle, die diesen Browser benutzen. Wenn du die Browserdaten für diese Website löschst, werden sie gelöscht, und sie stehen auf anderen Geräten oder in anderen Browsern nicht zur Verfügung.
 
 ## In einer Datei gespeichert
 

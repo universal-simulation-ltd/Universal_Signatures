@@ -165,7 +165,7 @@ O nome do arquivo é uma informação real. Um nome como "Carta de demissão.pdf
 
 ## Salvas neste dispositivo
 
-Você pode guardar até seis assinaturas neste navegador para reutilizá-las depois. Elas ficam no armazenamento do próprio navegador neste dispositivo, sem nenhuma conta. Limpar os dados do navegador para este site as apaga, e elas não acompanham você em outros dispositivos ou navegadores.
+Você pode guardar até seis assinaturas neste navegador para reutilizá-las depois. Elas ficam no armazenamento do próprio navegador neste dispositivo, e não é preciso ter conta. Uma assinatura salva com a sessão iniciada só aparece enquanto essa conta está conectada. Uma salva sem entrar aparece para todas as pessoas que usam este navegador. Limpar os dados do navegador para este site as apaga, e elas não acompanham você em outros dispositivos ou navegadores.
 
 ## Salvas em um arquivo
 

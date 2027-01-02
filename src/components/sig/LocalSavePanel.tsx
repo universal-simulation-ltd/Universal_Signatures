@@ -10,6 +10,7 @@ import {
   MAX_LOCAL_SIGNATURES,
   type LocalSignature,
 } from '../../lib/localSignatures'
+import { deviceOwner, onDeviceOwner } from '../../lib/deviceOwner'
 import { packSavedSignatures, readSavedSignatures } from '../../lib/signatureFile'
 import { useT } from '../../i18n'
 import { btnSecondary, btnSecondarySm, Key, SaveIcon, UploadIcon } from '../ui'
@@ -33,7 +34,7 @@ export default function LocalSavePanel({ bare = false }: { bare?: boolean }) {
   const setFontId = useSigStore((s) => s.setFontId)
   const setSignerName = useSigStore((s) => s.setSignerName)
 
-  const [saved, setSaved] = useState<LocalSignature[]>([])
+  const [saved, setSaved] = useState<LocalSignature[]>(loadLocalSignatures)
   const [justSaved, setJustSaved] = useState(false)
   const [saveName, setSaveName] = useState('')
   const [renamingId, setRenamingId] = useState<string | null>(null)
@@ -41,16 +42,19 @@ export default function LocalSavePanel({ bare = false }: { bare?: boolean }) {
   const didInit = useRef(false)
 
   useEffect(() => {
-    const list = loadLocalSignatures()
-    setSaved(list)
-    // Default the most recently saved signature to "in use" — but only once,
-    // and only if the user hasn't already started a signature this session.
-    if (!didInit.current) {
+    const show = () => {
+      const list = loadLocalSignatures()
+      setSaved(list)
+      // Default the most recently saved signature to "in use" — but only once,
+      // only if the user hasn't already started a signature this session, and
+      // only once it is known who is signed in.
+      if (didInit.current || deviceOwner() === undefined) return
       didInit.current = true
-      if (list.length > 0 && !useSigStore.getState().baseImage()) {
-        onUse(list[0])
-      }
+      if (list.length > 0 && !useSigStore.getState().baseImage()) onUse(list[0])
     }
+    show()
+    // Somebody signed in or out: the list is theirs now.
+    return onDeviceOwner(show)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -69,6 +73,8 @@ export default function LocalSavePanel({ bare = false }: { bare?: boolean }) {
       }),
     )
     if (mode !== 'type') keepDrawn()
+    const owner = deviceOwner()
+    if (owner) useSigStore.setState({ savedOwn: { url: currentImage, owner } })
     setSaveName('')
     setJustSaved(true)
     window.setTimeout(() => setJustSaved(false), 1800)
@@ -94,6 +100,7 @@ export default function LocalSavePanel({ bare = false }: { bare?: boolean }) {
   }
 
   function onUse(sig: LocalSignature) {
+    useSigStore.setState({ savedOwn: sig.owner ? { url: sig.imageDataUrl, owner: sig.owner } : null })
     setSignerName(sig.signerName ?? '')
     if (sig.style === 'type') {
       setFontId(sig.font ?? fontId)

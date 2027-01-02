@@ -165,7 +165,7 @@ Le nom du fichier est une vraie information. Un nom comme « Lettre de démissio
 
 ## Enregistrées sur cet appareil
 
-Vous pouvez conserver jusqu’à six signatures dans ce navigateur pour les réutiliser plus tard. Elles sont stockées dans l’espace de stockage de votre navigateur sur cet appareil, sans aucun compte. Effacer les données de navigation de ce site les supprime, et elles ne vous suivent pas sur d’autres appareils ou navigateurs.
+Vous pouvez conserver jusqu’à six signatures dans ce navigateur pour les réutiliser plus tard. Elles sont stockées dans l’espace de stockage de votre navigateur sur cet appareil, et aucun compte n’est nécessaire. Une signature enregistrée en étant connecté n’apparaît que lorsque ce compte est connecté. Une signature enregistrée sans connexion est visible par toutes les personnes qui utilisent ce navigateur. Effacer les données de navigation de ce site les supprime, et elles ne vous suivent pas sur d’autres appareils ou navigateurs.
 
 ## Enregistrées dans un fichier
 
