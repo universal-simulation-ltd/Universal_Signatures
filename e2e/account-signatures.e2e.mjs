@@ -19,9 +19,9 @@ const BASE = process.env.E2E_BASE_URL ?? 'http://localhost:5186/signatures/'
 
 // This app has no Playwright of its own; borrow a sibling's (as test:modal does).
 async function loadPlaywright() {
-  for (const app of ['Universal_Beam', 'Universal_Video', 'Universal_PDF']) {
+  for (const app of ['../../Universal_Beam', '../../Universal_Video', '../../Universal_PDF', '..']) {
     try {
-      const mod = (await import(pathToFileURL(join(HERE, `../../${app}/node_modules/playwright/index.js`)).href)).default
+      const mod = (await import(pathToFileURL(join(HERE, `${app}/node_modules/playwright/index.js`)).href)).default
       await (await mod.chromium.launch()).close()
       return mod
     } catch {
