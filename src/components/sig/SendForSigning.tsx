@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { RadioGroup, SignInDialog, useOrg, useOrgRole, useSignRequests, useUniversal, useUser, type SignRequest } from '@unisim/sdk'
+import { RadioGroup, SignInDialog, useLeaveWarning, useOrg, useOrgRole, useSignRequests, useUniversal, useUser, type SignRequest } from '@unisim/sdk'
 import ErrorBoundary from '../ErrorBoundary'
 import type { Anchor, PlacePoint } from '../../lib/pdf'
 import {
@@ -153,6 +153,11 @@ export default function SendForSigning({ file, pages }: { file: File | null; pag
   // Bumped after a send, so the list below re-reads.
   const [listVersion, setListVersion] = useState(0)
   const [signInOpen, setSignInOpen] = useState(false)
+  // A request filled in and not sent: asked about before the tab closes, and
+  // before switching between a personal and a work account (a reload). Not
+  // while it sends: that can end by opening a mailto: draft, which a browser
+  // may also treat as leaving.
+  useLeaveWarning(!!file && !busy && !sent && (signers.some((e) => e.trim()) || spots.length > 1 || !!pos))
 
   if (!signedIn) {
     return (

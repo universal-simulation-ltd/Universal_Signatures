@@ -29,6 +29,7 @@ export default function LocalSavePanel({ bare = false }: { bare?: boolean }) {
   const setMode = useSigStore((s) => s.setMode)
   const setDrawn = useSigStore((s) => s.setDrawn)
   const setTyped = useSigStore((s) => s.setTyped)
+  const keepDrawn = useSigStore((s) => s.keepDrawn)
   const setFontId = useSigStore((s) => s.setFontId)
   const setSignerName = useSigStore((s) => s.setSignerName)
 
@@ -67,6 +68,7 @@ export default function LocalSavePanel({ bare = false }: { bare?: boolean }) {
         imageDataUrl: currentImage,
       }),
     )
+    if (mode !== 'type') keepDrawn()
     setSaveName('')
     setJustSaved(true)
     window.setTimeout(() => setJustSaved(false), 1800)
@@ -100,6 +102,7 @@ export default function LocalSavePanel({ bare = false }: { bare?: boolean }) {
     } else {
       setMode('draw')
       setDrawn(sig.imageDataUrl)
+      keepDrawn()
     }
   }
 

@@ -1,8 +1,8 @@
 import { useEffect, useId, useState } from 'react'
-import { PrivacyNote, useDefaultView, useScrollHint, type LocalizedSubject, type LocalizedText } from '@unisim/sdk'
+import { PrivacyNote, useDefaultView, useLeaveWarning, useScrollHint, type LocalizedSubject, type LocalizedText } from '@unisim/sdk'
 import { useT, type MessageKey } from '../../i18n'
 import { en } from '../../i18n/en'
-import { STUDIO_MODES, useSigStore } from '../../stores/sigStore'
+import { STUDIO_MODES, hasUnsavedDrawing, useSigStore } from '../../stores/sigStore'
 import type { StudioMode } from '../../lib/types'
 import { composeSignatureWithLabels, formatSigningDate, formatSigningTime } from '../../lib/signature'
 import type { LabelAlign } from '../../stores/sigStore'
@@ -66,6 +66,7 @@ export default function SignatureStudio() {
   const setLabelAlign = useSigStore((s) => s.setLabelAlign)
   const setComposed = useSigStore((s) => s.setComposed)
   const { main } = useMainSignature()
+  useLeaveWarning(useSigStore(hasUnsavedDrawing))
 
   // "Send to be signed" needs no signature of your own, so in that mode this
   // whole column folds to its title and the send flow leads (James,

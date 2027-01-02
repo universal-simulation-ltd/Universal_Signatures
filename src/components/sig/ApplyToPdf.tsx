@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { EMBEDDED, receivePdfs, sendSigned } from '../../lib/embed'
-import { DropAnywhere, DropRing, SignInDialog, useFileDrop, useScrollHint, useUniversal, useUser, type SigningAuditFields } from '@unisim/sdk'
+import { DropAnywhere, DropRing, SignInDialog, useFileDrop, useLeaveWarning, useScrollHint, useUniversal, useUser, type SigningAuditFields } from '@unisim/sdk'
 import { useSigStore } from '../../stores/sigStore'
 import type { PlacePoint } from '../../lib/pdf'
 import { sha256Bytes, trimToInk } from '../../lib/signature'
@@ -48,6 +48,7 @@ export default function ApplyToPdf() {
   const touch = useCoarsePointer()
   const composedImage = useSigStore((s) => s.currentImage())
   const baseImage = useSigStore((s) => s.baseImage())
+  const keepDrawn = useSigStore((s) => s.keepDrawn)
   const hasExtras = useSigStore((s) => s.hasExtras())
   // Unticked by default (suite rule), so the box is worded as the exception:
   // the name/date/time chosen on the left go on unless you leave them off.
@@ -138,6 +139,10 @@ export default function ApplyToPdf() {
   // The file name of the last download, for the "Signed" confirmation.
   const [savedAs, setSavedAs] = useState<string | null>(null)
 
+  // A PDF set up by hand and not signed yet: asked about before the tab closes,
+  // and before switching between a personal and a work account (a reload).
+  useLeaveWarning(busy || (mode === 'self' && !!file && !savedAs && (!!pos || !!initials.png)))
+
   // Not mid-signing.
   const accepting = !busy
   // Sign it myself takes a PDF only once there is a signature to put on it
@@ -217,6 +222,7 @@ export default function ApplyToPdf() {
     // Where the signature came from, as it is at this moment: your main
     // signature's id, or a checked Scan to sign attestation (sigStore DrawnMeta).
     const meta = useSigStore.getState().currentMeta()
+    const usesDrawn = useSigStore.getState().mode !== 'type'
     try {
       const buf = await file.arrayBuffer()
 
@@ -294,6 +300,7 @@ export default function ApplyToPdf() {
       // Embedded: back to the app that asked, not to Downloads.
       if (EMBEDDED && sendSigned(name, bytes, verifyUrlFor(certId))) {
         setSavedAs(name)
+        if (usesDrawn) keepDrawn()
         return
       }
       const blob = new Blob([bytes as BlobPart], { type: 'application/pdf' })
@@ -306,6 +313,7 @@ export default function ApplyToPdf() {
       // click() returns, and a URL revoked synchronously can cancel it.
       window.setTimeout(() => URL.revokeObjectURL(url), 1000)
       setSavedAs(name)
+      if (usesDrawn) keepDrawn()
     } catch {
       setError(t('sign.error_sign'))
     } finally {

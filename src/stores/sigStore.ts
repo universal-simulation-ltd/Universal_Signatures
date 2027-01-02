@@ -29,6 +29,8 @@ interface SigState {
   importedFonts: SigFont[]   // user-supplied faces loaded this session
   drawnDataUrl: string | null   // from the canvas pad (or a phone handoff)
   drawnMeta: DrawnMeta | null
+  /** The drawn image that is safe to lose: saved here, or already on a signed PDF. */
+  keptUrl: string | null
   typedDataUrl: string | null   // rasterised typed text
 
   // Optional name/date stamped beneath the signature (the "add name & date"
@@ -55,6 +57,8 @@ interface SigState {
   addDrawnMeta: (url: string, meta: Omit<DrawnMeta, 'url'>) => void
   /** The meta of the image currently in use (null when typed, stale or none). */
   currentMeta: () => DrawnMeta | null
+  /** The drawn image as it is now is saved somewhere. */
+  keepDrawn: () => void
   setTyped: (url: string | null) => void
   setIncludeName: (v: boolean) => void
   setIncludeDate: (v: boolean) => void
@@ -69,6 +73,11 @@ interface SigState {
   baseImage: () => string | null
   /** The active signature PNG — composed with name/date when applicable. */
   currentImage: () => string | null
+}
+
+/** A signature drawn by hand that is saved nowhere. Typed text can just be typed again. */
+export function hasUnsavedDrawing(s: SigState): boolean {
+  return !!s.drawnDataUrl && s.drawnDataUrl !== s.keptUrl && !(s.drawnMeta?.url === s.drawnDataUrl && s.drawnMeta.signatureId)
 }
 
 /** Every way to create a signature — also what the "Opens on" default may name. */
@@ -91,6 +100,7 @@ export const useSigStore = create<SigState>((set, get) => ({
   importedFonts: [],
   drawnDataUrl: null,
   drawnMeta: null,
+  keptUrl: null,
   typedDataUrl: null,
   includeName: false,
   includeDate: false,
@@ -114,6 +124,7 @@ export const useSigStore = create<SigState>((set, get) => ({
     if (s.mode === 'type' || !s.drawnDataUrl || s.drawnMeta?.url !== s.drawnDataUrl) return null
     return s.drawnMeta
   },
+  keepDrawn: () => set((s) => ({ keptUrl: s.drawnDataUrl })),
   setTyped: (typedDataUrl) => set({ typedDataUrl }),
   setIncludeName: (includeName) => set({ includeName }),
   setIncludeDate: (includeDate) => set({ includeDate }),
